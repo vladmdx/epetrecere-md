@@ -27,10 +27,10 @@ const CATEGORIES: CategorySeed[] = [
       "Moderatori și prezentatori profesioniști pentru nuntă, cumătrie, botez și evenimente corporate în Moldova.",
     seoTitle: "Moderatori pentru Nuntă în Chișinău, Moldova — ePetrecere.md",
     seoDescription:
-      "Cei mai buni moderatori și prezentatori MC pentru nunta, cumătria sau evenimentul tău în Moldova. Profile verificate, prețuri transparente, recenzii reale.",
+      "Moderatori și prezentatori pentru evenimente în Moldova. Alege limba, discută programul și verifică data în calendar.",
     seoBody: `## Moderatori profesioniști pentru evenimente în Moldova
 
-Pe ePetrecere.md găsești cei mai buni moderatori și prezentatori (MC) pentru nuntă, cumătrie, botez și evenimente corporate din Chișinău, Bălți, Cahul, Orhei și restul Republicii Moldova. Toți moderatorii noștri au experiență dovedită, profile verificate și recenzii reale de la clienți care au organizat deja evenimente.
+Pe ePetrecere.md găsești moderatori și prezentatori (MC) pentru nuntă, cumătrie, botez și evenimente corporate din Chișinău, Bălți, Cahul, Orhei și restul Republicii Moldova. Consultă profilul și discută cu moderatorul despre limba și programul evenimentului.
 
 ## De ce contează un moderator bun la nuntă?
 
@@ -51,10 +51,10 @@ Verifică portfolio-ul (video din evenimente reale), citește recenziile, asigur
       "DJ profesioniști pentru nuntă, corporate și aniversare în Moldova — echipament propriu, mix de muzică pentru toate gusturile.",
     seoTitle: "DJ pentru Nuntă și Petreceri în Chișinău, Moldova",
     seoDescription:
-      "Rezervă cei mai buni DJ-i din Moldova pentru nuntă, corporate sau aniversare. Echipament propriu, lumini, mix muzical adaptat pentru fiecare eveniment.",
+      "DJ pentru nunți, aniversări și evenimente corporate în Moldova. Verifică data și discută cu artistul despre repertoriu, sonorizare și lumini.",
     seoBody: `## DJ-i profesioniști pentru evenimente în Moldova
 
-Pe ePetrecere.md poți rezerva direct cei mai buni DJ-i din Chișinău, Bălți și restul Moldovei pentru nuntă, aniversare, petrecere corporate, club party sau orice alt tip de eveniment. Toți DJ-ii noștri au echipament propriu (boxe, mixer, lumini), portfolio video și recenzii verificate.
+Poți solicita un DJ pentru nuntă, aniversare sau eveniment corporate. Întreabă DJ-ul ce echipament și ce lumini include oferta.
 
 ## Ce muzică poate mixa un DJ moldovenesc?
 
@@ -119,7 +119,7 @@ Cântăreții de estradă în Moldova au prețuri pornind de la 200€ pentru un
       "Interpreți autentici de muzică populară moldovenească și românească pentru nuntă, cumătrie și sărbători tradiționale.",
     seoTitle: "Interpreți Muzică Populară Moldovenească pentru Evenimente",
     seoDescription:
-      "Cei mai buni interpreți de muzică populară moldovenească pentru nuntă, cumătrie, botez și sărbători. Repertoriu autentic și voci de neuitat. Rezervare online.",
+      "Interpreți de muzică populară pentru nunți, cumătrii, botezuri și sărbători în Moldova. Consultă repertoriul și întreabă despre data ta.",
     seoBody: `## Muzica populară — sufletul nunților moldovenești
 
 Pe ePetrecere.md găsești interpreți autentici de muzică populară moldovenească și românească, cu repertoriu bogat de doine, hore, sârbe, brâuri și cântece bătrânești. Sunt cântăreții care creează atmosfera adevărată la nuntă, cumătrie, botez și la orice eveniment unde tradiția și ospitalitatea moldovenească contează.
@@ -337,10 +337,10 @@ Un show de dans oriental durează 5-15 minute și costă 200-500€ în funcție
       "Show-uri de striptiz pentru petreceri burlăcițe / burlaci și evenimente private — discreție garantată.",
     seoTitle: "Show Striptiz pentru Burlăcițe / Burlaci în Chișinău",
     seoDescription:
-      "Show-uri de striptiz profesionist pentru burlăcițe, burlaci și petreceri private în Chișinău. Discreție totală, profile verificate, locații private sau cluburi.",
+      "Spectacole de scenă pentru petreceri private pentru adulți în Moldova. Discută programul, locul și condițiile cu artistul.",
     seoBody: `## Show striptiz pentru petrecerile tale private
 
-Pe ePetrecere.md poți rezerva discret și sigur show-uri de striptiz profesionist pentru petrecerile burlăcițelor, ale burlacilor sau alte evenimente private exclusiv pentru adulți. Toți artiștii sunt profesioniști cu experiență de scenă și show-uri lucrate.
+Pe ePetrecere.md poți rezerva discret și sigur show-uri de striptiz profesionist pentru petrecerile burlăcițelor, ale burlacilor sau alte evenimente private exclusiv pentru adulți. Poți cere detalii despre experiența de scenă și despre spectacol.
 
 ## Tipuri de show-uri
 
@@ -351,7 +351,7 @@ Pe ePetrecere.md poți rezerva discret și sigur show-uri de striptiz profesioni
 
 ## Discreție și siguranță
 
-Toți artiștii de pe ePetrecere.md sunt profesioniști — nu sunt amatori. Discuția se face prin chat-ul platformei (toate conversațiile rămân private), iar locația poate fi privată (vilă, hotel) sau în cluburile partenere din Chișinău. Pentru evenimente speciale există și opțiuni cu show-uri exclusive în VIP.
+Consultă profilul artistului. Discuția se face prin chat-ul platformei (toate conversațiile rămân private), iar locația poate fi privată (vilă, hotel) sau în cluburile partenere din Chișinău. Pentru evenimente speciale există și opțiuni cu show-uri exclusive în VIP.
 
 ## Preț orientativ
 
@@ -471,7 +471,7 @@ Un show cu foc transformă evenimentul tău într-un spectacol vizual memorabil.
 
 ## Siguranța contează
 
-Toți performerii cu foc verificați pe ePetrecere.md au:
+Înainte de rezervare, întreabă artistul despre următoarele condiții.
 - **Asigurare de răspundere civilă** pentru evenimente
 - **Echipament de stingere** la show (extinctor, pătură de foc)
 - **Inspectare prealabilă** a locației pentru identificarea zonelor sigure
@@ -639,10 +639,10 @@ O vizită de Moș Crăciun acasă (30-45 minute) costă 70-150€. Pentru evenim
       "Fotografi profesioniști pentru nuntă, botez, cumătrie și evenimente corporate în Moldova.",
     seoTitle: "Fotografi pentru Nuntă în Chișinău, Moldova",
     seoDescription:
-      "Cei mai buni fotografi de nuntă, botez și evenimente corporate din Chișinău și Moldova. Portfolio verificat, prețuri transparente, livrări rapide.",
+      "Fotografi pentru nunți, botezuri și evenimente corporate în Moldova. Consultă portofoliul, calendarul și condițiile de livrare.",
     seoBody: `## Fotografi profesioniști pentru evenimente în Moldova
 
-Pe ePetrecere.md găsești fotografi profesioniști din Chișinău și toată Moldova specializați pe nunți, botezuri, cumătrii, evenimente corporate, ședințe foto private și sesiuni de logodnă. Toți fotografii au portfolio verificat, recenzii reale și calendar de disponibilitate actualizat.
+Pe ePetrecere.md găsești fotografi profesioniști din Chișinău și toată Moldova specializați pe nunți, botezuri, cumătrii, evenimente corporate, ședințe foto private și sesiuni de logodnă. Consultă portofoliul fotografului și întreabă despre livrare.
 
 ## Stiluri foto disponibile
 
@@ -666,7 +666,7 @@ Fotografii de nuntă în Chișinău au prețuri pornind de la 500-800€ (fotogr
 
 ## Sfat de rezervare
 
-Rezervă fotograful preferat cu 6-12 luni înainte de nuntă, mai ales dacă te căsătorești în sezonul de vârf (mai-octombrie). Cei mai buni fotografi din Moldova sunt rezervați un an înainte.`,
+Rezervă fotograful preferat cu 6-12 luni înainte de nuntă, mai ales dacă te căsătorești în sezonul de vârf (mai-octombrie). Verifică din timp disponibilitatea pentru data aleasă.`,
   },
   {
     slug: "videografi",
@@ -785,13 +785,13 @@ Toate firmele profesioniste includ în preț 1-2 tehnicieni care rămân la even
     slug: "foto-video",
     imageAlt: "Echipă completă foto și video profesionistă la nuntă",
     shortDescription:
-      "Pachete combinate foto + video pentru nuntă și evenimente — o singură echipă, sincronizare perfectă, preț mai bun.",
+      "O singură echipă pentru fotografia și filmarea evenimentului.",
     seoTitle: "Pachete Foto + Video pentru Nuntă în Moldova",
     seoDescription:
-      "Pachete complete foto + video pentru nunta sau evenimentul tău în Chișinău. O singură echipă, două abordări creative, prețuri mai mici decât rezervarea separată.",
-    seoBody: `## Pachete foto + video — cea mai bună combinație pentru evenimente
+      "Pachete foto și video pentru evenimente. Compară numărul de ore, componența echipei și materialele livrate.",
+    seoBody: `## Ce poate include un pachet foto și video
 
-Combinarea fotografului și videografului într-o singură echipă oferă avantaje semnificative — sincronizare pe teren (nu se "calcă în picioare" la momente cheie), un singur partener de comunicare și prețuri mai mici decât rezervarea separată. Pe ePetrecere.md găsești firme din Chișinău și Moldova care oferă pachete combo foto + video.
+O echipă comună poate coordona fotografia și filmarea printr-un singur contact. Pe ePetrecere.md găsești firme din Chișinău și Moldova care oferă pachete combo foto + video.
 
 ## Ce conține un pachet tipic?
 
@@ -804,7 +804,7 @@ Combinarea fotografului și videografului într-o singură echipă oferă avanta
 
 ## Avantaje vs. rezervare separată
 
-- **Preț cu 20-30% mai mic** decât suma rezervărilor individuale
+
 - **Coordonare pe teren** — echipele nu se blochează una pe alta la momentele cheie
 - **Stilistică unitară** — color grading similar pentru foto și video
 - **Un singur contract și un singur punct de contact**

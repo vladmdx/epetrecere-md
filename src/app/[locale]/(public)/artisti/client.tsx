@@ -3,10 +3,12 @@
 import { FormEvent, useState, useTransition } from "react";
 import Link from "@/components/shared/locale-link";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, MapPin, Search, SlidersHorizontal, Sparkles, Loader2 } from "lucide-react";
+import { ArrowRight, MapPin, Search, SlidersHorizontal, Loader2 } from "lucide-react";
 import { ArtistCard } from "@/components/public/artist-card";
 import { ArtistListCard } from "@/components/public/artist-list-card";
 import { SortBar } from "@/components/public/sort-bar";
+import { CatalogEmptyState } from "@/components/public/catalog-empty-state";
+import { NOUNS, plural } from "@/lib/i18n/plural";
 import { PaginationBar } from "@/components/public/pagination-bar";
 import { CompareBar } from "@/components/public/compare-bar";
 import { RecentlyViewed } from "@/components/public/recently-viewed";
@@ -38,6 +40,7 @@ interface Artist {
 }
 
 interface Props {
+  catalogEmpty: boolean;
   artists: Artist[];
   total: number;
   page: number;
@@ -77,6 +80,7 @@ const locations = ["", "Chișinău", "Bălți", "Orhei", "Cahul", "Ungheni", "So
 export function ArtistsListClient({
   artists,
   total,
+  catalogEmpty,
   page,
   totalPages,
   currentSort,
@@ -350,9 +354,7 @@ export function ArtistsListClient({
             <div className="mb-4 flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-3">
               <div className="flex items-center justify-between gap-3 lg:contents">
                 <div className="lg:mr-auto">
-                  <p className="text-sm text-white/68">
-                    <span className="font-semibold text-white">{total}</span> {t("catalog.foundArtists")}
-                  </p>
+                  {total > 0 && <p className="text-sm text-white/68">{plural(total, locale, NOUNS.artists)}</p>}
                   {hasFilters && <p className="mt-0.5 text-[10px] text-[#e6b84d]">{t("catalog.activeFilters")}</p>}
                 </div>
                 <div className="lg:order-2">
@@ -384,13 +386,7 @@ export function ArtistsListClient({
                 </div>
               )
             ) : (
-              <div className="rounded-xl border border-white/8 bg-white/[.02] py-24 text-center">
-                <Sparkles className="mx-auto h-9 w-9 text-[#e6b84d]/60" />
-                <p className="mt-4 text-sm text-white/58">{t("common.noResults")}</p>
-                <button onClick={resetFilters} className="mt-4 text-xs text-[#e6b84d]">
-                  {t("catalog.reset")}
-                </button>
-              </div>
+              <CatalogEmptyState catalogEmpty={catalogEmpty} onReset={resetFilters} />
             )}
 
             <PaginationBar

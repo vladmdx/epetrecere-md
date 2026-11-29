@@ -68,7 +68,7 @@ export default {
   onboarding: {
     welcomeTitle: "Bun venit la ePetrecere",
     welcomeBody: "Găsește artiști, săli și planifică evenimentul de la A la Z — într-un singur loc.",
-    discoverTitle: "Descoperă artiști de top",
+    discoverTitle: "Descoperă artiști",
     discoverBody: "Cântăreți, DJ, moderatori, fotografi — sute de furnizori verificați.",
     planTitle: "Planifică totul ușor",
     planBody: "Buget, invitați, checklist, RSVP și calendar — toate sincronizate.",

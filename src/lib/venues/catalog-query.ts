@@ -670,7 +670,6 @@ export async function getVenuesMultiHall(raw: MultiHallVenueFilters = {}) {
 
 export async function getFeaturedVenuesMultiHall(limit = 6, revealPrices = false) {
   const result = await getVenuesMultiHall({
-    featured: true,
     limit,
     page: 1,
     sort: "popular",

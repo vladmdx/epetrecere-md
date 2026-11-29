@@ -156,6 +156,9 @@ async function decidePartnerArtist(
 
     const ownerId = current.artist.userId;
     if (action === "approve") {
+      if (current.artist.isTestProfile) {
+        return { ok: false as const, status: 409, error: "TEST_PROFILE", code: "TEST_PROFILE" };
+      }
       const missing = await missingRegistrationDocuments(ownerId, "artist", executor);
       if (missing.length > 0) {
         return {
@@ -352,7 +355,7 @@ export async function listPendingPartnerVenues() {
     .from(venues)
     // The kill switch must expose the old registration queue only. Once the
     // feature is enabled, pending halls from both models are reviewable.
-    .where(isMultiHallEnabled() ? PENDING_HALL : LEGACY_PENDING)
+    .where(and(eq(venues.isTestProfile, false), isMultiHallEnabled() ? PENDING_HALL : LEGACY_PENDING))
     .orderBy(venues.createdAt);
 }
 
@@ -462,6 +465,9 @@ export async function approvePartnerVenue(
           code: "FEATURE_DISABLED",
         },
       };
+    }
+    if (current.venue.isTestProfile) {
+      return { kind: "error" as const, result: { ok: false as const, status: 409, error: "TEST_PROFILE", code: "TEST_PROFILE" } };
     }
     if (!venueRegistrationHasPendingWork(current)) {
       return {

@@ -19,17 +19,17 @@ export async function generateMetadata({
       ro: {
         title: "Despre Noi",
         description:
-          "Despre ePetrecere.md — platforma de servicii pentru evenimente din Republica Moldova.",
+          "ePetrecere.md leagă organizatorii de evenimente din Republica Moldova de săli, artiști și prestatori, cu calendar de disponibilitate și rezervare online.",
       },
       ru: {
         title: "О нас",
         description:
-          "О платформе ePetrecere.md — маркетплейс артистов, залов и услуг для мероприятий в Республике Молдова.",
+          "ePetrecere.md объединяет организаторов мероприятий в Республике Молдова с площадками, артистами и поставщиками услуг. Здесь есть календарь доступности и онлайн-бронирование.",
       },
       en: {
         title: "About Us",
         description:
-          "About ePetrecere.md — the marketplace for artists, venues and event services in the Republic of Moldova.",
+          "ePetrecere.md connects event organizers in the Republic of Moldova with venues, artists and service providers, with availability calendars and online booking.",
       },
     },
     locale,
@@ -40,7 +40,7 @@ const features = [
   { icon: Users, key: "artists", titleKey: "about.features.artists.title" },
   { icon: Calendar, key: "calendar", titleKey: "about.features.calendar.title" },
   { icon: Shield, key: "verified", titleKey: "about.features.verified.title" },
-  { icon: Sparkles, key: "ai", titleKey: "ui.aiPowered" },
+  { icon: Sparkles, key: "ai", titleKey: "about.features.ai.title" },
 ] as const;
 
 export default async function AboutPage({

@@ -656,6 +656,7 @@ export const artists = pgTable("artists", {
   ratingAvg: real("rating_avg").default(0),
   ratingCount: integer("rating_count").default(0),
   isActive: boolean("is_active").default(false).notNull(),
+  isTestProfile: boolean("is_test_profile").default(false).notNull(),
   isFeatured: boolean("is_featured").default(false).notNull(),
   isVerified: boolean("is_verified").default(false).notNull(),
   isPremium: boolean("is_premium").default(false).notNull(),
@@ -703,7 +704,9 @@ export const artists = pgTable("artists", {
   seoDescEn: text("seo_desc_en"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
+}, (t) => [
+  check("artists_test_profile_unpublished", sql`NOT ${t.isTestProfile} OR NOT ${t.isActive}`),
+]);
 
 export const artistImages = pgTable("artist_images", {
   id: serial("id").primaryKey(),
@@ -857,6 +860,7 @@ export const venues = pgTable("venues", {
     sun: { open: string; close: string } | null;
   }>(),
   isActive: boolean("is_active").default(false).notNull(),
+  isTestProfile: boolean("is_test_profile").default(false).notNull(),
   /** Default true during the launch phase — every approved venue gets the
    *  premium homepage placement. We'll flip back to false once we
    *  introduce paid tiers and start gating the feature. */
@@ -875,6 +879,7 @@ export const venues = pgTable("venues", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 }, (t) => [
+  check("venues_test_profile_unpublished", sql`NOT ${t.isTestProfile} OR NOT ${t.isActive}`),
   uniqueIndex("venues_org_onboarding_submission_uidx")
     .on(t.organizationId, t.onboardingSubmissionId)
     .where(sql`${t.onboardingSubmissionId} IS NOT NULL`),

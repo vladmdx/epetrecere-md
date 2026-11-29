@@ -248,7 +248,8 @@ export async function getFeaturedVenues(limit = 6, revealPrices = false) {
   const items = await db
     .select()
     .from(venues)
-    .where(and(eq(venues.isActive, true), eq(venues.isFeatured, true)))
+    .where(eq(venues.isActive, true))
+    .orderBy(desc(venues.isFeatured), asc(venues.id))
     .limit(limit);
 
   const ids = items.map((venue) => venue.id);

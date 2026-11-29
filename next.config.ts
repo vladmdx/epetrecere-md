@@ -114,6 +114,9 @@ const nextConfig: NextConfig = {
     // generateStaticParams, so enforce the canonical mapping at the platform
     // edge as well.
     return [
+      { source: "/tarife", destination: "/legal/tarife", statusCode: 301 },
+      { source: "/ro/tarife", destination: "/legal/tarife", statusCode: 301 },
+      { source: "/:locale(ru|en)/tarife", destination: "/:locale/legal/tarife", statusCode: 301 },
       { source: "/legal/termeni-generali", destination: "/termeni", permanent: true },
       { source: "/legal/politica-confidentialitate", destination: "/confidentialitate", permanent: true },
       { source: "/legal/politica-cookie", destination: "/cookies", permanent: true },

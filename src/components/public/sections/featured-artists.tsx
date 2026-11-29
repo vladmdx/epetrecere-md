@@ -43,31 +43,12 @@ interface DisplayArtist {
   image: string;
 }
 
-// Dev-only sample so the bento is visible locally without a DB. Production
-// renders the real featured artists.
-const SAMPLE: DisplayArtist[] = [
-  { id: 1, slug: "formatia-noroc", name: "Formația Noroc", role: "Live band", city: "Chișinău", price: 15000, rating: 4.9, count: 145, image: "/images/artists/victoria-lungu.jpg" },
-  { id: 2, slug: "dj-alex-mm", name: "DJ Alex MM", role: "DJ", city: "Chișinău", price: 6000, rating: 4.8, count: 98, image: "/images/artists/liviu-gulca.jpg" },
-  { id: 3, slug: "mc-paul-event", name: "MC Paul Event", role: "Prezentator", city: "Chișinău", price: 6000, rating: 4.9, count: 72, image: "/images/artists/igor-nedoseikin.jpg" },
-  { id: 4, slug: "vitalie-bantas", name: "Vitalie Bantaș", role: "Fotograf", city: "Chișinău", price: 5000, rating: 4.8, count: 88, image: "/images/artists/serj-kuzenkov.jpg" },
-  { id: 5, slug: "flower-design", name: "Flower Design", role: "Decor & Floristică", city: "Chișinău", price: 6000, rating: 4.8, count: 64, image: "/images/artists/irina-grekova.jpg" },
-];
-
-const CARD_IMAGES = [
-  "/images/artists/victoria-lungu.jpg",
-  "/images/artists/liviu-gulca.jpg",
-  "/images/artists/igor-nedoseikin.jpg",
-  "/images/artists/serj-kuzenkov.jpg",
-  "/images/artists/irina-grekova.jpg",
-];
-
 export function FeaturedArtistsSection({ artists }: Props) {
   const { t, locale } = useLocale();
-  const display: DisplayArtist[] = artists.length
-    ? artists.slice(0, 5).map((a, i) => ({
+  const display: DisplayArtist[] = artists.slice(0, 5).map((a) => ({
         id: a.id,
         slug: a.slug,
-        name: a.nameRo,
+        name: (locale === "ru" ? a.nameRu : locale === "en" ? a.nameEn : null) || a.nameRo,
         // Real artist rows expose `location` (a city), not a display role/
         // category, so leave role blank rather than repeat the city.
         role: "",
@@ -75,11 +56,8 @@ export function FeaturedArtistsSection({ artists }: Props) {
         price: a.priceFrom,
         rating: a.ratingAvg,
         count: a.ratingCount,
-        image: a.coverImageUrl || CARD_IMAGES[i % CARD_IMAGES.length],
-      }))
-    : process.env.NODE_ENV === "development"
-      ? SAMPLE
-      : [];
+        image: a.coverImageUrl || "/images/artists/placeholder.svg",
+      }));
 
   if (!display.length) return null;
 

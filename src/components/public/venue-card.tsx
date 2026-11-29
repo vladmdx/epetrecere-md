@@ -2,7 +2,7 @@
 
 import Link from "@/components/shared/locale-link";
 import Image from "next/image";
-import { Star, Users, MapPin, Lock, BadgeCheck } from "lucide-react";
+import { Star, Users, MapPin, Lock } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
 import { useLocale } from "@/hooks/use-locale";
 import { getLocalized } from "@/i18n";
@@ -78,11 +78,6 @@ export function VenueCard({ venue, availableOn, detailHref }: VenueCardProps) {
           <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#06110d]/85 px-2 py-1 text-[9px] font-medium text-[#53df86] backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4fe47f]" />
             {t("venue.card.available")}
-          </span>
-        )}
-        {venue.isFeatured && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#e6b84d]/92 px-2 py-1 text-[9px] font-semibold text-[#07101d]">
-            <BadgeCheck className="h-3 w-3" /> {t("venue.card.featured")}
           </span>
         )}
         <div className="absolute right-2 top-2 flex flex-col items-end gap-1.5">

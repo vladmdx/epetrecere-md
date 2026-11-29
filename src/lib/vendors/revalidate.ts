@@ -46,7 +46,10 @@ export function vendorCatalogPaths(
 
   if (target.homepage) barePaths.add("/");
   if (target.services) barePaths.add("/servicii");
-  if (target.directory) barePaths.add(directory);
+  if (target.directory) {
+    barePaths.add(directory);
+    if (kind === "artist") barePaths.add("/categorii");
+  }
 
   for (const slug of target.profileSlugs ?? []) {
     addSlugPath(barePaths, directory, slug);

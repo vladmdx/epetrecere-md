@@ -59,7 +59,7 @@ export default {
   onboarding: {
     welcomeTitle: "Welcome to ePetrecere",
     welcomeBody: "Find artists, venues and plan your event end-to-end — all in one place.",
-    discoverTitle: "Discover top artists",
+    discoverTitle: "Discover artists",
     discoverBody: "Singers, DJs, hosts, photographers — hundreds of verified vendors.",
     planTitle: "Plan everything easily",
     planBody: "Budget, guests, checklist, RSVPs and calendar — all in sync.",

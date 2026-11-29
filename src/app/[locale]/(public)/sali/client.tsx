@@ -9,7 +9,6 @@ import {
   MapPin,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Star,
   Users,
   Map as MapIcon,
@@ -17,6 +16,8 @@ import {
 } from "lucide-react";
 import { VenueCard } from "@/components/public/venue-card";
 import { SortBar } from "@/components/public/sort-bar";
+import { CatalogEmptyState } from "@/components/public/catalog-empty-state";
+import { NOUNS, plural } from "@/lib/i18n/plural";
 import { PaginationBar } from "@/components/public/pagination-bar";
 import { CompareBar } from "@/components/public/compare-bar";
 import { RecentlyViewed } from "@/components/public/recently-viewed";
@@ -56,6 +57,7 @@ interface Venue {
 }
 
 interface Props {
+  catalogEmpty: boolean;
   venues: Venue[];
   total: number;
   page: number;
@@ -83,6 +85,7 @@ const knownCities = ["Chișinău", "Bălți", "Orhei", "Cahul", "Ungheni", "Soro
 export function VenuesListClient({
   venues,
   total,
+  catalogEmpty,
   page,
   totalPages,
   currentSort,
@@ -223,7 +226,7 @@ export function VenuesListClient({
                 >
                   {capacityOptions.map((item) => (
                     <option key={item} value={item} className="bg-[#0a1019]">
-                      {item ? `${item}+ ${t("common.guests")}` : t("venues.list.anyCapacity")}
+                      {item ? `≥ ${item} ${t("common.guests")}` : t("venues.list.anyCapacity")}
                     </option>
                   ))}
                 </select>
@@ -292,7 +295,7 @@ export function VenuesListClient({
                           : "border-white/10 text-white/58 hover:border-[#e6b84d]/35",
                       )}
                     >
-                      {item}+
+                      ≥ {item}
                     </button>
                   );
                 })}
@@ -317,9 +320,7 @@ export function VenuesListClient({
             <div className="mb-4 flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-center lg:gap-3">
               <div className="flex items-center justify-between gap-3 lg:contents">
                 <div className="lg:mr-auto">
-                  <p className="text-sm text-white/68">
-                    <span className="font-semibold text-white">{total}</span> {t("catalog.foundVenues")}
-                  </p>
+                  {total > 0 && <p className="text-sm text-white/68">{plural(total, locale, NOUNS.venues)}</p>}
                   {hasFilters && <p className="mt-0.5 text-[10px] text-[#e6b84d]">{t("catalog.activeFilters")}</p>}
                 </div>
                 <div className="lg:order-2">
@@ -383,13 +384,7 @@ export function VenuesListClient({
                 </div>
               )
             ) : (
-              <div className="rounded-xl border border-white/8 bg-white/[.02] py-24 text-center">
-                <Sparkles className="mx-auto h-9 w-9 text-[#e6b84d]/60" />
-                <p className="mt-4 text-sm text-white/58">{t("common.noResults")}</p>
-                <button onClick={resetFilters} className="mt-4 text-xs text-[#e6b84d]">
-                  {t("catalog.reset")}
-                </button>
-              </div>
+              <CatalogEmptyState catalogEmpty={catalogEmpty} onReset={resetFilters} />
             )}
 
             <PaginationBar

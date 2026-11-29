@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 const serviceGroups = [
   { slug: "moderatori", nameKey: "services.groups.moderatori.name", descKey: "services.groups.moderatori.desc", image: "/images/categories/moderatori.jpg" },
   { slug: "dj", nameKey: "home.categories.dj", descKey: "services.groups.dj.desc", image: "/images/categories/dj.jpg" },
-  { slug: "cantareti", nameKey: "services.groups.cantareti.name", descKey: "services.groups.cantareti.desc", image: "/images/categories/cantareti.jpg" },
+  { slug: "cantareti-de-estrada", nameKey: "services.groups.cantareti.name", descKey: "services.groups.cantareti.desc", image: "/images/categories/cantareti.jpg" },
   { slug: "formatii", nameKey: "services.groups.formatii.name", descKey: "services.groups.formatii.desc", image: "/images/categories/formatii.jpg" },
   { slug: "fotografi", nameKey: "services.groups.fotografi.name", descKey: "services.groups.fotografi.desc", image: "/images/categories/fotografi.jpg" },
   { slug: "videografi", nameKey: "services.groups.videografi.name", descKey: "services.groups.videografi.desc", image: "/images/categories/videografi.jpg" },
@@ -40,10 +40,10 @@ const serviceGroups = [
 ] as const;
 
 const popular = [
-  { slug: "dj", nameKey: "services.popular.dj.name", noteKey: "services.popular.dj.note", image: "/images/backgrounds/party-dance.jpg" },
-  { slug: "foto-video", nameKey: "services.popular.fotoVideo.name", noteKey: "services.popular.fotoVideo.note", image: "/images/categories/foto-video.jpg" },
-  { slug: "decor", nameKey: "home.categories.decor", noteKey: "services.popular.decor.note", image: "/images/blog-decor.jpg" },
-  { slug: "sali", nameKey: "nav.venues", noteKey: "services.popular.sali.note", image: "/images/venues/hall-4.jpg", href: "/sali" },
+  { slug: "dj", nameKey: "services.popular.dj.name", image: "/images/backgrounds/party-dance.jpg" },
+  { slug: "foto-video", nameKey: "services.popular.fotoVideo.name", image: "/images/categories/foto-video.jpg" },
+  { slug: "decor", nameKey: "home.categories.decor", image: "/images/blog-decor.jpg" },
+  { slug: "sali", nameKey: "nav.venues", image: "/images/venues/hall-4.jpg", href: "/sali" },
 ] as const;
 
 // `slug` only picks the icon; the destination is spelled out per entry
@@ -56,7 +56,7 @@ const popular = [
 // added in the admin panel.
 const filters = [
   { labelKey: "common.all", slug: "sparkles", href: SERVICES_PATH },
-  { labelKey: "services.filters.music", slug: "cantareti", href: "/categorie/cantareti" },
+  { labelKey: "services.filters.music", slug: "cantareti-de-estrada", href: "/categorie/cantareti-de-estrada" },
   { labelKey: "services.filters.photoVideo", slug: "fotografi", href: "/categorie/fotografi" },
   { labelKey: "services.filters.decor", slug: "decor", href: "/categorie/decor" },
   { labelKey: "nav.locations", slug: "sali", href: "/sali" },
@@ -241,16 +241,13 @@ export default async function ServicesPage({
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#020814] via-[#020814]/72 to-black/20" />
-                <span className="absolute left-3 top-3 rounded-full border border-[#e6b84d]/50 bg-[#0a101b]/78 px-2 py-1 text-[9px] font-medium text-[#efc456] backdrop-blur">
-                  {t(item.noteKey, locale)}
-                </span>
                 <div className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-3">
                   <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e6b84d]/55 bg-black/38 text-[#e6b84d]">
                     <ServiceIcon slug={item.slug} className="h-5 w-5" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <h3 className="truncate font-heading text-base font-semibold text-white">{t(item.nameKey, locale)}</h3>
-                    <p className="text-[10px] text-white/58">{supplyLabel(item.slug, supply, locale) ?? t(item.noteKey, locale)}</p>
+                    <p className="text-[10px] text-white/58">{supplyLabel(item.slug, supply, locale)}</p>
                   </div>
                   <ArrowRight className="h-4 w-4 text-[#e6b84d]" />
                 </div>

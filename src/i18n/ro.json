@@ -70,7 +70,7 @@
   "hero": {
     "subtitle": "Platforma completă pentru evenimente",
     "title": "Evenimente memorabile, planificate fără compromisuri.",
-    "description": "Descoperă locații premium, artiști și servicii verificate pentru orice tip de eveniment din Republica Moldova.",
+    "description": "Alege data evenimentului și caută săli, artiști și servicii în Republica Moldova.",
     "cta_primary": "Începe planificarea",
     "cta_secondary": "Explorează furnizorii",
     "stats_artists": "Artiști",
@@ -325,7 +325,7 @@
     "let_us_choose": "Lasă la alegerea noastră",
     "have_venue": "Am deja sală",
     "budget_warning": "Bugetul este sub estimare",
-    "budget_info": "Bugetul este orientativ și ne ajută să vă oferim cele mai potrivite opțiuni.",
+    "budget_info": "Bugetul este orientativ și ne ajută să îți propunem opțiuni potrivite.",
     "required_event_type": "Alege tipul evenimentului ca să continui.",
     "required_date": "Alege data evenimentului.",
     "required_city": "Alege orașul evenimentului.",
@@ -782,7 +782,7 @@
       "seoBodyPlaceholder": "Conținut SEO optimizat pentru Moldova / Chișinău. Folosește paragrafe separate prin linie goală. Poți menționa orașe, tipuri de evenimente, prețuri etc.",
       "seoDescCounter": "{count}/160 caractere · Lasă gol pentru descriere automată",
       "seoDescLabel": "Meta descriere (max 160 caractere)",
-      "seoDescPlaceholder": "ex: Găsește cei mai buni DJ-i pentru nuntă, cumătrie și corporate. Profile verificate, prețuri transparente.",
+      "seoDescPlaceholder": "ex: Descoperă DJ pentru nunți și evenimente în Moldova. Consultă calendarul și trimite o cerere.",
       "seoSection": "SEO (Google)",
       "seoTitleCounter": "{count}/60 caractere · Lasă gol pentru titlu automat",
       "seoTitleLabel": "Meta titlu (max 60 caractere)",
@@ -790,7 +790,7 @@
       "serpDescFallback": "Descoperă {name} pentru evenimente în Moldova",
       "shortDescCounter": "{count}/500 caractere · Apare imediat sub titlul paginii",
       "shortDescLabel": "Descriere scurtă (1-2 fraze, sub titlu)",
-      "shortDescPlaceholder": "ex: Cei mai buni DJ-i din Moldova pentru nuntă, cumătrie și corporate.",
+      "shortDescPlaceholder": "ex: DJ pentru nunți, cumătrii și evenimente corporate în Moldova.",
       "subtitle": "{count} categorii · Trageți pentru a reordona · Editează pentru a schimba imaginea sau eticheta",
       "title": "Categorii",
       "typeArtist": "Artist",
@@ -2240,7 +2240,7 @@
     "features": {
       "title": "Tot ce ai nevoie pentru un eveniment reușit",
       "venuesTitle": "Găsește locația ideală",
-      "venuesDesc": "Descoperă spații premium pentru nunți, botezuri, petreceri private și evenimente corporate.",
+      "venuesDesc": "Descoperă spații pentru nunți, botezuri, petreceri private și evenimente corporate.",
       "venuesCta": "Explorează locații",
       "artistsTitle": "Descoperă artiști și prestatori",
       "artistsDesc": "Muzicieni, DJ, prezentatori, fotografi și alți profesioniști care aduc evenimentul tău la viață.",
@@ -2262,11 +2262,9 @@
       "decor": "Decor & Floristică"
     },
     "venues": {
-      "eyebrow": "Categorii populare",
+      "eyebrow": "Locații",
       "title": "Spații care transformă orice eveniment",
       "viewAll": "Vezi toate locațiile",
-      "premium": "Premium",
-      "recommended": "Recomandat",
       "capacity": "Până la {n} invitați",
       "view": "Vezi locația"
     },
@@ -2280,7 +2278,7 @@
     "reco": {
       "eyebrow": "Recomandări inteligente",
       "title": "Nu știi de unde să începi?",
-      "desc": "Spune-ne câteva detalii despre evenimentul tău, iar noi îți recomandăm cele mai bune locații, artiști și servicii potrivite pentru tine.",
+      "desc": "Spune-ne data, localitatea și ce servicii cauți pentru evenimentul tău.",
       "formTitle": "Preferințele evenimentului tău",
       "eventType": "Tip eveniment",
       "date": "Data",
@@ -2304,8 +2302,8 @@
     },
     "community": {
       "title": "O comunitate de încredere",
-      "statVendors": "Furnizori verificați",
-      "statVenues": "Locații premium",
+      "statVendors": "Artiști publicați",
+      "statVenues": "Locații publicate",
       "statCategories": "Categorii de servicii",
       "statRequests": "Solicitări finalizate",
       "t1": "Datorită ePetrecere.md am găsit locația perfectă și echipa de care aveam nevoie. Totul a fost organizat impecabil!",
@@ -2350,7 +2348,10 @@
     "foundArtists": "artiști găsiți",
     "foundVenues": "locații găsite",
     "map": "Hartă",
-    "viewAllArtists": "Vezi toți artiștii"
+    "viewAllArtists": "Vezi toți artiștii",
+    "pendingPartners": "Primii parteneri din această categorie sunt în curs de publicare. Spune-ne ce cauți și te anunțăm.",
+    "planEvent": "Planifică evenimentul",
+    "indicativeFrom": "Preț orientativ de la {price}"
   },
   "tools": {
     "organization": "Organizare",
@@ -2612,7 +2613,7 @@
     "list": {
       "breadcrumb": "Săli",
       "title": "Săli pentru evenimentul tău",
-      "description": "Descoperă restaurante, săli de nuntă și locații premium pentru orice eveniment din Republica Moldova.",
+      "description": "Descoperă restaurante și săli pentru evenimente în Republica Moldova.",
       "allMoldova": "Toată Moldova",
       "anyCapacity": "Orice capacitate",
       "eventDate": "Data evenimentului",
@@ -3021,18 +3022,10 @@
       "viewAll": "Vezi toate serviciile",
       "imageAlt": "{name} pentru nunți și evenimente în Moldova",
       "dj": {
-        "name": "DJ pentru petreceri",
-        "note": "Cel mai solicitat"
+        "name": "DJ pentru petreceri"
       },
       "fotoVideo": {
-        "name": "Foto & Video premium",
-        "note": "Top alegere"
-      },
-      "decor": {
-        "note": "Tendință în creștere"
-      },
-      "sali": {
-        "note": "Locații de top"
+        "name": "Foto & Video"
       }
     }
   },
@@ -3662,7 +3655,6 @@
   },
   "categoryPage": {
     "heroAlt": "Profesioniști pentru evenimente din Moldova",
-    "premium": "Categorie premium",
     "fallbackDesc": "Descoperă profesioniști potriviți pentru evenimentul tău, într-o selecție modernă și ușor de filtrat.",
     "searchIn": "Caută în",
     "found": "găsiți",
@@ -3770,23 +3762,24 @@
     }
   },
   "about": {
-    "title": "Platforma Nr. 1 pentru Evenimente din Moldova",
-    "subtitle": "ePetrecere.md conectează organizatorii de evenimente cu cei mai buni artiști, săli și furnizori de servicii din Republica Moldova.",
+    "title": "Platforma de evenimente construită pentru Moldova",
+    "subtitle": "ePetrecere.md conectează organizatorii de evenimente cu artiști, săli și furnizori de servicii din Republica Moldova.",
     "features": {
       "artists": {
-        "title": "500+ Artiști",
-        "desc": "Cea mai mare bază de artiști și furnizori de servicii pentru evenimente din Moldova."
+        "title": "Listare gratuită",
+        "desc": "Sălile, artiștii și prestatorii se înscriu gratuit și plătesc comision doar la rezervarea confirmată."
       },
       "calendar": {
-        "title": "Calendar Live",
-        "desc": "Verifică disponibilitatea artiștilor și sălilor în timp real."
+        "title": "Calendar de disponibilitate",
+        "desc": "Vezi ce săli și artiști sunt liberi la data evenimentului tău."
       },
       "verified": {
-        "title": "Verificați",
-        "desc": "Toți artiștii sunt verificați și evaluați de clienți reali."
+        "title": "Recenzii din rezervări reale",
+        "desc": "O recenzie poate fi lăsată doar după un eveniment confirmat prin platformă."
       },
       "ai": {
-        "desc": "Asistent AI pentru planificarea evenimentului perfect."
+        "desc": "Te ajută la planificare în română, rusă și engleză.",
+        "title": "Asistent AI"
       }
     },
     "mission": {
@@ -4597,7 +4590,7 @@
       "subtitle": "Filtrez artiștii și pregătesc o propunere pe care o confirmi din cardul sigur.",
       "suggestCheap": "Top 3 artiști ieftini cu rating 4+",
       "suggestDj": "DJ sub 300€ cu rating peste 4.5",
-      "suggestPhotographers": "Cei mai bine cotați fotografi pentru data mea",
+      "suggestPhotographers": "Fotografi disponibili la data mea",
       "thinking": "Caut / mă gândesc…",
       "title": "Asistent AI",
       "toolPreparing": "🛡️ Pregătesc confirmarea…",
@@ -5492,7 +5485,7 @@
       "blogDesc": "Titlu + meta description per articol, din editorul de blog.",
       "blogTitle": "SEO articole blog",
       "editorsNote": "Notă pentru redactori",
-      "noteDescBody": "— max 160 caractere. Descriere atractivă + CTA implicit. Ex: „Cei mai buni moderatori din Moldova pentru nuntă. Rezervă online”.",
+      "noteDescBody": "Maximum 160 de caractere. Exemplu: „Moderatori pentru nunți în Moldova. Consultă calendarul și solicită o rezervare.”",
       "noteDescTerm": "Meta description",
       "noteSchemaBody": "— generat automat pentru artist (PerformingGroup), sală (LocalBusiness), articol blog (Article), homepage (Organization).",
       "noteSchemaTerm": "Schema.org JSON-LD",

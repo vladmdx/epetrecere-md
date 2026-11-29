@@ -70,7 +70,7 @@
   "hero": {
     "subtitle": "The complete events platform",
     "title": "Memorable events, planned without compromise.",
-    "description": "Discover premium venues, artists and verified services for any type of event in Moldova.",
+    "description": "Choose your event date and find venues, artists and services in the Republic of Moldova.",
     "cta_primary": "Start planning",
     "cta_secondary": "Explore vendors",
     "stats_artists": "Artists",
@@ -325,7 +325,7 @@
     "let_us_choose": "Let us choose",
     "have_venue": "I already have a venue",
     "budget_warning": "Budget is below estimate",
-    "budget_info": "The budget is approximate and helps us offer the best options.",
+    "budget_info": "Your estimated budget helps us suggest suitable options.",
     "required_event_type": "Choose an event type to continue.",
     "required_date": "Choose the event date.",
     "required_city": "Choose the event city.",
@@ -782,7 +782,7 @@
       "seoBodyPlaceholder": "SEO-optimized content for Moldova / Chișinău. Use paragraphs separated by a blank line. You can mention cities, event types, prices, etc.",
       "seoDescCounter": "{count}/160 characters · Leave empty for an automatic description",
       "seoDescLabel": "Meta description (max 160 characters)",
-      "seoDescPlaceholder": "ex: Find the best DJs for weddings, christenings, and corporate events. Verified profiles, transparent prices.",
+      "seoDescPlaceholder": "E.g. Find DJs for weddings and events in Moldova. Check the calendar and send a request.",
       "seoSection": "SEO (Google)",
       "seoTitleCounter": "{count}/60 characters · Leave empty for an automatic title",
       "seoTitleLabel": "Meta title (max 60 characters)",
@@ -790,7 +790,7 @@
       "serpDescFallback": "Discover {name} for events in Moldova",
       "shortDescCounter": "{count}/500 characters · Appears right under the page title",
       "shortDescLabel": "Short description (1-2 sentences, under title)",
-      "shortDescPlaceholder": "ex: The best DJs in Moldova for weddings, christenings, and corporate events.",
+      "shortDescPlaceholder": "E.g. DJs for weddings, christenings and corporate events in Moldova.",
       "subtitle": "{count} categories · Drag to reorder · Edit to change image or label",
       "title": "Categories",
       "typeArtist": "Artist",
@@ -2240,7 +2240,7 @@
     "features": {
       "title": "Everything you need for a successful event",
       "venuesTitle": "Find the ideal venue",
-      "venuesDesc": "Discover premium spaces for weddings, baptisms, private parties and corporate events.",
+      "venuesDesc": "Find venues for weddings, christenings, private parties and corporate events.",
       "venuesCta": "Explore venues",
       "artistsTitle": "Discover artists and vendors",
       "artistsDesc": "Musicians, DJs, hosts, photographers and other professionals who bring your event to life.",
@@ -2262,11 +2262,9 @@
       "decor": "Decor & Floristry"
     },
     "venues": {
-      "eyebrow": "Popular categories",
+      "eyebrow": "Venues",
       "title": "Spaces that transform any event",
       "viewAll": "View all venues",
-      "premium": "Premium",
-      "recommended": "Recommended",
       "capacity": "Up to {n} guests",
       "view": "View venue"
     },
@@ -2280,7 +2278,7 @@
     "reco": {
       "eyebrow": "Smart recommendations",
       "title": "Not sure where to start?",
-      "desc": "Tell us a few details about your event and we'll recommend the best venues, artists and services for you.",
+      "desc": "Tell us your event date, location and the services you need.",
       "formTitle": "Your event preferences",
       "eventType": "Event type",
       "date": "Date",
@@ -2304,8 +2302,8 @@
     },
     "community": {
       "title": "A community you can trust",
-      "statVendors": "Verified vendors",
-      "statVenues": "Premium venues",
+      "statVendors": "Published artist profiles",
+      "statVenues": "Published venues",
       "statCategories": "Service categories",
       "statRequests": "Completed requests",
       "t1": "Thanks to ePetrecere.md we found the perfect venue and exactly the team we needed. Everything was organised flawlessly!",
@@ -2350,7 +2348,10 @@
     "foundArtists": "artists found",
     "foundVenues": "venues found",
     "map": "Map",
-    "viewAllArtists": "See all artists"
+    "viewAllArtists": "See all artists",
+    "pendingPartners": "The first partner profiles in this category are being prepared for publication. Tell us what you’re looking for and we’ll let you know.",
+    "planEvent": "Plan your event",
+    "indicativeFrom": "Indicative price from {price}"
   },
   "tools": {
     "organization": "Organization",
@@ -2612,7 +2613,7 @@
     "list": {
       "breadcrumb": "Venues",
       "title": "Venues for your event",
-      "description": "Discover restaurants, wedding halls and premium venues across Moldova.",
+      "description": "Explore restaurants and event venues in the Republic of Moldova.",
       "allMoldova": "All Moldova",
       "anyCapacity": "Any capacity",
       "eventDate": "Event date",
@@ -3021,18 +3022,10 @@
       "viewAll": "See all services",
       "imageAlt": "{name} for weddings and events in Moldova",
       "dj": {
-        "name": "Party DJ",
-        "note": "Most requested"
+        "name": "Party DJ"
       },
       "fotoVideo": {
-        "name": "Premium Photo & Video",
-        "note": "Top choice"
-      },
-      "decor": {
-        "note": "Growing trend"
-      },
-      "sali": {
-        "note": "Top locations"
+        "name": "Photo & Video"
       }
     }
   },
@@ -3662,7 +3655,6 @@
   },
   "categoryPage": {
     "heroAlt": "Event professionals in Moldova",
-    "premium": "Premium category",
     "fallbackDesc": "Discover suitable event professionals in a modern selection with easy filters.",
     "searchIn": "Search in",
     "found": "found",
@@ -3770,23 +3762,24 @@
     }
   },
   "about": {
-    "title": "Moldova's No. 1 Event Platform",
-    "subtitle": "ePetrecere.md connects event organizers with the best artists, halls and service providers in the Republic of Moldova.",
+    "title": "An event platform built for Moldova",
+    "subtitle": "ePetrecere.md connects event organizers with artists, venues and service providers in the Republic of Moldova.",
     "features": {
       "artists": {
-        "title": "500+ artists",
-        "desc": "The largest database of artists and event service providers in Moldova."
+        "title": "Free listing",
+        "desc": "Venues, artists and service providers can sign up for free and pay a commission only when a booking is confirmed."
       },
       "calendar": {
-        "title": "Live calendar",
-        "desc": "Check artists and venues availability in real time."
+        "title": "Availability calendar",
+        "desc": "See which venues and artists are free on your event date."
       },
       "verified": {
-        "title": "Verified",
-        "desc": "All artists are verified and rated by real clients."
+        "title": "Reviews from real bookings",
+        "desc": "A review can be left only after an event confirmed through the platform."
       },
       "ai": {
-        "desc": "AI assistant for planning the perfect event."
+        "desc": "Get help planning in Romanian, Russian and English.",
+        "title": "AI assistant"
       }
     },
     "mission": {
@@ -4597,7 +4590,7 @@
       "subtitle": "I filter artists and prepare a proposal that you confirm from the secure card.",
       "suggestCheap": "Top 3 cheap artists with rating 4+",
       "suggestDj": "DJ under 300€ with rating above 4.5",
-      "suggestPhotographers": "Top rated photographers for my date",
+      "suggestPhotographers": "Photographers available on my date",
       "thinking": "Searching / thinking…",
       "title": "AI Assistant",
       "toolPreparing": "🛡️ Preparing confirmation…",
@@ -5492,7 +5485,7 @@
       "blogDesc": "Title + meta description per article, from the blog editor.",
       "blogTitle": "SEO blog articles",
       "editorsNote": "Note for editors",
-      "noteDescBody": "— max 160 characters. An attractive description + an implicit CTA. E.g. \"Cei mai buni moderatori din Moldova pentru nuntă. Rezervă online\".",
+      "noteDescBody": "Up to 160 characters. Example: “Wedding hosts in Moldova. Check the calendar and request a booking.”",
       "noteDescTerm": "Meta description",
       "noteSchemaBody": "— generated automatically for artist (PerformingGroup), venue (LocalBusiness), blog article (Article), homepage (Organization).",
       "noteSchemaTerm": "Schema.org JSON-LD",

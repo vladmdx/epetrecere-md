@@ -1,3 +1,4 @@
+import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import { auth } from "@clerk/nextjs/server";
 import { getArtists } from "@/lib/db/queries/artists";
 import { getAllCategories } from "@/lib/db/queries/categories";
@@ -63,6 +64,12 @@ export default async function ArtistsPage({ params, searchParams }: Props) {
   const result = await getArtists(filters);
   const cats = await getAllCategories();
 
+  const supply = result.total === 0 ? await getSupplyCounts() : null;
+  const selectedCategory = cats.find((c) => c.id === filters.categoryId);
+  const catalogEmpty = supply !== null && (selectedCategory
+    ? (supply.bySlug[selectedCategory.slug] ?? 0) === 0
+    : supply.activeArtists === 0);
+
   // M0a #8 — redact price for unauthenticated visitors at the server layer.
   const { userId } = await auth();
   const items = publicCatalogData(result.items, Boolean(userId));
@@ -91,6 +98,7 @@ export default async function ArtistsPage({ params, searchParams }: Props) {
       />
     <ArtistsListClient
       artists={items}
+      catalogEmpty={catalogEmpty}
       total={result.total}
       page={result.page}
       totalPages={result.totalPages}

@@ -26,6 +26,7 @@ export type VenueRegistrationSnapshot = {
     userId: string | null;
     timezone: string;
     isActive: boolean;
+    isTestProfile: boolean;
     rowVersion: string;
   };
   organization: {
@@ -88,6 +89,7 @@ export async function loadVenueRegistrationSnapshot(
       userId: venues.userId,
       timezone: venues.timezone,
       isActive: venues.isActive,
+      isTestProfile: venues.isTestProfile,
       rowVersion: sql<string>`xmin::text`,
     })
     .from(venues)
@@ -156,6 +158,7 @@ export async function loadLockedVenueRegistrationSnapshot(
       userId: venues.userId,
       timezone: venues.timezone,
       isActive: venues.isActive,
+      isTestProfile: venues.isTestProfile,
       rowVersion: sql<string>`xmin::text`,
     })
     .from(venues)

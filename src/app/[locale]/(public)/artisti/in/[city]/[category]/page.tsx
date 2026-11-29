@@ -1,3 +1,4 @@
+import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import { notFound } from "next/navigation";
 import Link from "@/components/shared/locale-link";
 import type { Metadata } from "next";
@@ -120,6 +121,8 @@ export default async function CityCategoryPage({ params, searchParams }: Props) 
     limit: 24,
   });
 
+  const categoryEmpty = total === 0 && !((await getSupplyCounts()).bySlug[categorySlug] ?? 0);
+
   // M0a #8 price gating at SSR.
   const { userId } = await auth();
   const safeArtists = publicCatalogData(artistsList, Boolean(userId));
@@ -173,7 +176,7 @@ export default async function CityCategoryPage({ params, searchParams }: Props) 
               city: cityAfterIn,
             })}
           </h1>
-          <p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
+          {!categoryEmpty && <p className="mt-2 max-w-3xl text-sm text-muted-foreground md:text-base">
             {total > 0
               ? t("cityCategory.intro", locale, {
                   total,
@@ -184,26 +187,27 @@ export default async function CityCategoryPage({ params, searchParams }: Props) 
                   category: catNameLower,
                   city: cityAfterIn,
                 })}
-          </p>
+          </p>}
         </header>
 
         {safeArtists.length === 0 ? (
           <div className="space-y-4">
             <div className="rounded-xl border border-dashed border-border/40 bg-card py-16 text-center">
               <p className="text-muted-foreground">
-                {t("cityCategory.none", locale, {
+                {categoryEmpty ? t("catalog.pendingPartners", locale) : t("cityCategory.none", locale, {
                   category: catNameLower,
                   city: cityAfterIn,
                 })}
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm">
-                <a href={`/categorie/${categorySlug}`} className="text-gold hover:underline">
+                {categoryEmpty && <Link href="/planifica" className="rounded-lg bg-gold px-4 py-2 text-black">{t("catalog.planEvent", locale)}</Link>}
+                <Link href={`/categorie/${categorySlug}`} className="text-gold hover:underline">
                   {t("cityCategory.viewAllCategory", locale, { category: catNameLower })}
-                </a>
+                </Link>
                 <span className="text-muted-foreground">·</span>
-                <a href={`/artisti/in/${citySlug}`} className="text-gold hover:underline">
+                <Link href={`/artisti/in/${citySlug}`} className="text-gold hover:underline">
                   {t("cityCategory.viewAllCity", locale, { city: cityName })}
-                </a>
+                </Link>
               </div>
             </div>
           </div>

@@ -29,17 +29,17 @@ export async function generateMetadata({
     ro: {
       title: "Marketplace pentru Evenimente din Moldova",
       description:
-        "Găsește artiști, săli de evenimente și servicii pentru nuntă, botez, cumetrie și corporate. Cea mai mare platformă de evenimente din Republica Moldova.",
+        "Profiluri cu calendar de disponibilitate, prețuri transparente, rezervare online.",
     },
     ru: {
       title: "Маркетплейс мероприятий в Молдове",
       description:
-        "Найдите артистов, залы и услуги для свадьбы, крестин, кумэтрии и корпоратива. Крупнейшая платформа мероприятий в Республике Молдова.",
+        "Профили с календарём доступности, прозрачные цены и онлайн-бронирование.",
     },
     en: {
       title: "Moldova's Event Marketplace",
       description:
-        "Find artists, venues and services for weddings, christenings, cumetrie and corporate events. The largest event platform in the Republic of Moldova.",
+        "Profiles with availability calendars, transparent prices and online booking.",
     },
   }, locale);
 }

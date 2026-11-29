@@ -61,7 +61,7 @@ export async function GET() {
       userId: artists.userId,
     })
     .from(artists)
-    .where(and(eq(artists.isActive, false), sql`${artists.userId} IS NOT NULL`))
+    .where(and(eq(artists.isActive, false), eq(artists.isTestProfile, false), sql`${artists.userId} IS NOT NULL`))
     .orderBy(artists.createdAt);
 
   // Get pending venues — includes extra org venues even when user_id is NULL.

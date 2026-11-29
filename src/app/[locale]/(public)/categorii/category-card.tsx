@@ -1,3 +1,5 @@
+import { t } from "@/i18n";
+import type { AppLocale } from "@/lib/i18n/routing";
 import Link from "@/components/shared/locale-link";
 import { getCategoryEmoji } from "@/lib/wizard/categories-meta";
 import { formatPrice } from "@/lib/format/price";
@@ -13,11 +15,10 @@ interface Props {
   /** Admin-supplied alt text for SEO/screen readers. Falls back to name. */
   imageAlt?: string | null;
   priceFrom: number | null;
-  /** Admin-controlled label rendered as a pill in the top-right. */
-  badge?: string | null;
+  locale: AppLocale;
 }
 
-export function CategoryCard({ slug, name, image, imageAlt, priceFrom, badge }: Props) {
+export function CategoryCard({ slug, name, image, imageAlt, priceFrom, locale }: Props) {
   const emoji = getCategoryEmoji(slug);
   return (
     <Link
@@ -42,17 +43,12 @@ export function CategoryCard({ slug, name, image, imageAlt, priceFrom, badge }: 
             </span>
           </div>
         )}
-        {badge && (
-          <span className="absolute right-3 top-3 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#0D0D0D] shadow-lg">
-            {badge}
-          </span>
-        )}
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 p-4">
         <h3 className="font-heading text-base font-bold text-white">{name}</h3>
         {priceFrom && priceFrom > 0 && (
-          <p className="font-accent text-sm text-gold mt-1">de la {formatPrice(priceFrom)}</p>
+          <p className="font-accent text-sm text-gold mt-1">{t("catalog.indicativeFrom", locale, { price: formatPrice(priceFrom, null, locale) ?? "" })}</p>
         )}
       </div>
     </Link>

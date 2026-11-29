@@ -20,7 +20,7 @@ export function leadConfirmationEmail({ name, eventType, eventDate }: LeadConfir
         Am primit solicitarea ta pentru <strong style="color:#C9A84C;">${eventType}</strong> pe data de <strong style="color:#C9A84C;">${eventDate}</strong>.
       </p>
       <p style="color:#A0A0B0;font-size:15px;line-height:1.6;margin:0 0 24px;">
-        Echipa noastră te va contacta în cel mult 24 de ore cu cele mai bune opțiuni.
+        Echipa noastră te va contacta în legătură cu opțiunile pentru evenimentul tău.
       </p>
       <div style="text-align:center;">
         <a href="https://epetrecere.md" style="display:inline-block;background:#C9A84C;color:#0D0D0D;padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:bold;font-size:14px;">

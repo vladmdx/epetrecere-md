@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { ArtistCard } from "@/components/public/artist-card";
 import { ArtistListCard } from "@/components/public/artist-list-card";
+import { CatalogEmptyState } from "@/components/public/catalog-empty-state";
+import { NOUNS, plural } from "@/lib/i18n/plural";
 import { PaginationBar } from "@/components/public/pagination-bar";
 import { SortBar } from "@/components/public/sort-bar";
 import { ViewSwitcher, gridClassName, useViewMode } from "@/components/public/view-switcher";
@@ -58,6 +60,7 @@ interface Category {
 }
 
 interface Props {
+  catalogEmpty: boolean;
   category: Category;
   artists: Artist[];
   total: number;
@@ -209,6 +212,7 @@ export function CategoryPageClient({
   category,
   artists,
   total,
+  catalogEmpty,
   page,
   totalPages,
   currentSort,
@@ -237,10 +241,6 @@ export function CategoryPageClient({
 
   const name = getLocalized(category, "name", locale);
   const description = getLocalized(category, "description", locale);
-  const entityLabel =
-    category.type === "service"
-      ? t("categoryPage.entityVendors")
-      : t("categoryPage.entityArtists");
   const parentHref = category.type === "service" ? "/servicii" : "/artisti";
   const parentLabel = category.type === "service" ? t("nav.services") : t("nav.artists");
   // The page hands `?date=` to getArtists as availableDate, which excludes
@@ -338,9 +338,6 @@ export function CategoryPageClient({
           </nav>
 
           <div className="mt-8 max-w-3xl">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.28em] text-[#e6b84d]">
-              {t("categoryPage.premium")}
-            </p>
             <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
               {name}
             </h1>
@@ -399,10 +396,7 @@ export function CategoryPageClient({
           <section className="min-w-0">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm text-white/68">
-                  <span className="font-semibold text-white">{total}</span>{" "}
-                  {entityLabel} {t("categoryPage.found")}
-                </p>
+                {total > 0 && <p className="text-sm text-white/68">{plural(total, locale, category.type === "service" ? NOUNS.suppliers : NOUNS.artists)}</p>}
                 {hasFilters && (
                   <p className="mt-0.5 text-[10px] text-[#e6b84d]">
                     {t("catalog.activeFilters")}
@@ -453,19 +447,7 @@ export function CategoryPageClient({
                 </div>
               )
             ) : (
-              <div className="rounded-xl border border-white/8 bg-white/[.02] py-24 text-center">
-                <Sparkles className="mx-auto h-9 w-9 text-[#e6b84d]/60" />
-                <p className="mt-4 text-sm text-white/58">
-                  {t("common.noResults")}
-                </p>
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className="mt-4 text-xs text-[#e6b84d]"
-                >
-                  {t("filterBar.resetAll")}
-                </button>
-              </div>
+              <CatalogEmptyState catalogEmpty={catalogEmpty} onReset={resetFilters} />
             )}
 
             <PaginationBar
@@ -501,7 +483,7 @@ export function CategoryPageClient({
                 reader than an absent section, and a mixed-language signal on
                 an indexed URL. An empty space says nothing; the wrong language
                 says the site is unfinished. */}
-            {seoBody && (
+            {!catalogEmpty && seoBody && (
               <article className="mx-auto mt-12 max-w-3xl border-t border-white/8 pt-8">
                 {seoBody.split(/\n\s*\n/).map((paragraph, index) => {
                   const value = paragraph.trim();

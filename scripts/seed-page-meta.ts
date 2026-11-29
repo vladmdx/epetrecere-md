@@ -21,25 +21,25 @@ const PAGES: PageSeed[] = [
     path: "/",
     title: "ePetrecere.md — Marketplace Evenimente Moldova",
     description:
-      "Găsește artiști, săli și servicii pentru nuntă, cumătrie, botez și corporate în Moldova. Profile verificate, prețuri transparente, rezervare online.",
+      "Profiluri cu calendar de disponibilitate, prețuri transparente, rezervare online.",
   },
   {
     path: "/artisti",
     title: "Artiști pentru Nuntă & Evenimente — Chișinău, Moldova",
     description:
-      "Cei mai buni artiști din Moldova pentru nuntă, cumătrie, botez și corporate. DJ-i, formații, cântăreți, dansatori, animatori. Calendar live, prețuri reale.",
+      "Artiști pentru nunți, cumătrii, botezuri și evenimente corporate în Moldova. Alege categoria, consultă calendarul și trimite o cerere.",
   },
   {
     path: "/sali",
     title: "Săli & Restaurante pentru Nuntă în Moldova",
     description:
-      "Descoperă cele mai bune săli de evenimente din Chișinău, Bălți și restul Moldovei. Capacități, meniuri, prețuri și disponibilitate live pe ePetrecere.md.",
+      "Descoperă săli pentru evenimente în Moldova. Consultă capacitatea, meniurile și calendarul înainte de a solicita o rezervare.",
   },
   {
     path: "/servicii",
     title: "Servicii pentru Evenimente în Moldova — Foto, Decor, Echipament",
     description:
-      "Toate serviciile pentru evenimentul tău: fotografi, videografi, decor, echipament tehnic, cabine foto. Furnizori verificați din Chișinău și Moldova.",
+      "Servicii pentru evenimente în Moldova. Explorează categoriile de fotografie, video, decor și echipament tehnic și solicită o ofertă.",
   },
   {
     path: "/categorii",
@@ -63,7 +63,7 @@ const PAGES: PageSeed[] = [
     path: "/despre",
     title: "Despre Noi — ePetrecere.md, Platforma de Evenimente",
     description:
-      "Cunoaște echipa ePetrecere.md — cea mai mare platformă de evenimente din Republica Moldova. Misiunea noastră: organizare simplă, parteneri verificați.",
+      "ePetrecere.md leagă organizatorii de evenimente din Republica Moldova de săli, artiști și prestatori, cu calendar de disponibilitate și rezervare online.",
   },
   {
     path: "/planifica",

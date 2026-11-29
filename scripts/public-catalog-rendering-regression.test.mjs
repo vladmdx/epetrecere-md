@@ -26,11 +26,10 @@ test("personalized public catalogue pages cannot enter the shared Full Route Cac
       /export const revalidate\s*=\s*(?!0\b)\d+/,
       `${path} must not opt personalized HTML into shared ISR`,
     );
-    assert.match(
-      source,
-      /publicCatalogData\([^;]*Boolean\(userId\)\)/s,
-      `${path} must keep anonymous prices redacted at the server boundary`,
-    );
+    const directGate = /publicCatalogData\([^;]*Boolean\(userId\)\)/s.test(source);
+    const namedGate = /const revealPrices = Boolean\(userId\);/.test(source)
+      && /publicCatalogData\([^;]*, revealPrices\)/s.test(source);
+    assert.ok(directGate || namedGate, `${path} must keep anonymous prices redacted at the server boundary`);
   }
 });
 

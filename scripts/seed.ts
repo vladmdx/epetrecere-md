@@ -35,7 +35,7 @@ async function seed() {
       ...cat,
       isActive: true,
       seoTitleRo: `${cat.nameRo} pentru Evenimente | ePetrecere.md`,
-      seoDescRo: `Găsește cei mai buni ${cat.nameRo.toLowerCase()} pentru evenimentul tău în Republica Moldova.${cat.priceFrom == null ? "" : ` Prețuri de la ${cat.priceFrom}€.`}`,
+      seoDescRo: `Descoperă categoria „${cat.nameRo}” pentru evenimente în Republica Moldova.`,
     });
   }
   console.log(`✅ ${categoryData.length} categorii create`);
@@ -57,9 +57,8 @@ async function seed() {
   for (const artist of artistData) {
     await db.insert(schema.artists).values({
       ...artist,
-      isActive: true,
-      isFeatured: artistData.indexOf(artist) < 4,
-      isVerified: artistData.indexOf(artist) < 6,
+      isActive: false,
+      isTestProfile: true,
       priceCurrency: "EUR",
       calendarEnabled: false,
       seoTitleRo: `${artist.nameRo} — Artist pentru Evenimente | ePetrecere.md`,
@@ -78,8 +77,9 @@ async function seed() {
   for (const venue of venueData) {
     await db.insert(schema.venues).values({
       ...venue,
-      isActive: true,
-      isFeatured: true,
+      isActive: false,
+      isTestProfile: true,
+      isFeatured: false,
       calendarEnabled: false,
       facilities: ["Parcare", "WiFi", "Aer condiționat", "Scenă"],
       seoTitleRo: `${venue.nameRo} — Sală Evenimente ${venue.city} | ePetrecere.md`,
@@ -90,7 +90,7 @@ async function seed() {
 
   // Homepage sections
   const sections = [
-    { type: "hero" as const, sortOrder: 1, config: { title_ro: "Planifică-ți Evenimentul Perfect", video_url: null, stats: [{ label: "Artiști", value: "500+" }, { label: "Evenimente", value: "200+" }, { label: "Ani experiență", value: "12" }] } },
+    { type: "hero" as const, sortOrder: 1, config: { title_ro: "Planifică-ți Evenimentul Perfect", video_url: null } },
     { type: "search_bar" as const, sortOrder: 2, config: {} },
     { type: "categories" as const, sortOrder: 3, config: { count: 12 } },
     { type: "featured_artists" as const, sortOrder: 4, config: { count: 8 } },

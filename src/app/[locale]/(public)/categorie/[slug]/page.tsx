@@ -1,3 +1,4 @@
+import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCategoryBySlug } from "@/lib/db/queries/categories";
@@ -74,6 +75,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   };
 
   const result = await getArtists(filters);
+  const catalogEmpty = result.total === 0 && !((await getSupplyCounts()).bySlug[slug] ?? 0);
+
   const { userId } = await auth();
 
   const breadcrumbs = [
@@ -97,6 +100,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <CategoryPageClient
         category={category}
         artists={publicCatalogData(result.items, Boolean(userId))}
+        catalogEmpty={catalogEmpty}
         total={result.total}
         page={result.page}
         totalPages={result.totalPages}

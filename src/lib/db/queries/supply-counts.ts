@@ -87,6 +87,8 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
           LEFT JOIN ${users}
             ON ${users.id} = ${bookingRequests.clientUserId}
           WHERE ${bookingRequests.status} IN ('completed', 'confirmed_by_client')
+            AND (EXISTS (SELECT 1 FROM ${artists} WHERE ${artists.id} = ${bookingRequests.artistId} AND ${artists.isActive})
+              OR EXISTS (SELECT 1 FROM ${venues} WHERE ${venues.id} = ${bookingRequests.venueId} AND ${publishedVenuePredicateSql()}))
             AND (${users.email} IS NULL
               OR ${users.email} !~* '(test|qa|demo|e2e)')) AS "completedRequests",
         coalesce(

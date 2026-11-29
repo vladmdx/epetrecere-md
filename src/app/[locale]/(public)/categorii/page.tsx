@@ -1,3 +1,4 @@
+import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import Link from "@/components/shared/locale-link";
 import { getAllCategories } from "@/lib/db/queries/categories";
 import { metaForPath } from "@/lib/seo/page-meta";
@@ -86,6 +87,7 @@ export default async function AllCategoriesPage({
   const { locale: raw } = await params;
   const locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
   const cats = await getAllCategories();
+  const supply = await getSupplyCounts();
   // Show artist + service categories. Venues live on a separate /sali page.
   const visible = cats
     .filter((c) => c.type === "artist" || c.type === "service")
@@ -137,8 +139,8 @@ export default async function AllCategoriesPage({
                     name={getLocalized(cat, "name", locale)}
                     image={cat.imageUrl ?? LOCAL_IMAGES[cat.slug] ?? null}
                     imageAlt={cat.imageAlt}
-                    priceFrom={cat.priceFrom}
-                    badge={cat.badge}
+                    priceFrom={supply.bySlug[cat.slug] > 0 ? cat.priceFrom : null}
+                    locale={locale}
                   />
                 </ScrollReveal>
               ))}
@@ -162,8 +164,8 @@ export default async function AllCategoriesPage({
                     name={getLocalized(cat, "name", locale)}
                     image={cat.imageUrl ?? LOCAL_IMAGES[cat.slug] ?? null}
                     imageAlt={cat.imageAlt}
-                    priceFrom={cat.priceFrom}
-                    badge={cat.badge}
+                    priceFrom={supply.bySlug[cat.slug] > 0 ? cat.priceFrom : null}
+                    locale={locale}
                   />
                 </ScrollReveal>
               ))}

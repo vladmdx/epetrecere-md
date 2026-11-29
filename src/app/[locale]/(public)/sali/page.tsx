@@ -1,3 +1,4 @@
+import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import { auth } from "@clerk/nextjs/server";
 import { getVenues } from "@/lib/db/queries/venues";
 import { metaForPath } from "@/lib/seo/page-meta";
@@ -69,6 +70,8 @@ export default async function VenuesPage({ params, searchParams }: Props) {
     ? { items: [], total: 0, page: parsed.page, totalPages: 0 }
     : await getVenues(filters);
 
+  const catalogEmpty = result.total === 0 && (await getSupplyCounts()).activeVenues === 0;
+
   // M0a #8 — gate price per person behind login at the server layer.
   const items = publicCatalogData(result.items, revealPrices);
 
@@ -99,6 +102,7 @@ export default async function VenuesPage({ params, searchParams }: Props) {
       />
       <VenuesListClient
         venues={items}
+        catalogEmpty={catalogEmpty}
         total={result.total}
         page={result.page}
         totalPages={result.totalPages}

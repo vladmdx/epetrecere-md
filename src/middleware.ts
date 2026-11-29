@@ -292,6 +292,16 @@ function resolveLegacySeoSlug(pathname: string): string | null {
   return null;
 }
 
+// Withdrawn fixture URLs must return a real HTTP 404 before a streamed layout
+// sends its 200 headers. Publication and search are independently gated in SQL.
+const withdrawnPublicProfiles = new Set([
+  "/sali/sala-noua-2",
+  "/sali/demo-test-local-sud",
+  "/sali/qa-test-venue",
+  "/artisti/qa-test-foto-video-balti",
+  "/artisti/test-pdf-mtvyskwf-2302f8",
+]);
+
 export default clerkMiddleware(async (auth, req) => {
   const rawPathname = req.nextUrl.pathname;
   if (rawPathname === "/_next/image") {
@@ -310,6 +320,16 @@ export default clerkMiddleware(async (auth, req) => {
   // route tree (and Clerk's matchers) working unchanged.
   const { locale, pathname } = splitLocale(rawPathname);
   const hasPrefix = locale !== DEFAULT_LOCALE;
+
+  if (withdrawnPublicProfiles.has(pathname.replace(/\/$/, ""))) {
+    const label = { ro: "Pagina nu a fost găsită", ru: "Страница не найдена", en: "Page not found" }[locale];
+    const home = { ro: "Pagina principală", ru: "Главная страница", en: "Home" }[locale];
+    const body = `<!doctype html><html lang="${locale}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 · ePetrecere.md</title><main style="max-width:40rem;margin:12vh auto;padding:1.5rem;font-family:system-ui"><h1>${label}</h1><a href="${localizePath("/", locale)}">${home}</a></main></html>`;
+    return new NextResponse(body, {
+      status: 404,
+      headers: { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex", "Cache-Control": "no-store" },
+    });
+  }
 
   // "/ro/..." is not a real URL — RO is served unprefixed. Redirect so we
   // never serve the same page under two addresses.

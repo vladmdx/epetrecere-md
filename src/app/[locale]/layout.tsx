@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "@/lib/env"; // Validate env vars at startup
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { LocaleProvider } from "@/hooks/use-locale";
 import {
@@ -20,17 +20,17 @@ import { ReferralCapture } from "@/components/shared/referral-capture";
 import { Toaster } from "@/components/ui/sonner";
 import "../globals.css";
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: "../fonts/manrope.woff2",
   variable: "--font-manrope",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
+  weight: "200 800",
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const cormorant = localFont({
+  src: "../fonts/cormorant-garamond.woff2",
   variable: "--font-cormorant",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["600", "700"],
+  weight: "300 700",
   display: "swap",
 });
 

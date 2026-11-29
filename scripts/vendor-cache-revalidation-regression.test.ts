@@ -15,6 +15,7 @@ test("publication invalidation uses concrete public artist URLs in every locale"
       "/", "/ru", "/en", "/ro",
       "/servicii", "/ru/servicii", "/en/servicii", "/ro/servicii",
       "/artisti", "/ru/artisti", "/en/artisti", "/ro/artisti",
+      "/categorii", "/ru/categorii", "/en/categorii", "/ro/categorii",
       "/artisti/formatia-lux", "/ru/artisti/formatia-lux", "/en/artisti/formatia-lux", "/ro/artisti/formatia-lux",
       "/categorie/formatii", "/ru/categorie/formatii", "/en/categorie/formatii", "/ro/categorie/formatii",
     ],
@@ -43,6 +44,7 @@ test("unknown profile slugs never fall back to a dynamic wildcard", () => {
   assert.deepEqual(paths, [
     "/", "/ru", "/en", "/ro",
     "/artisti", "/ru/artisti", "/en/artisti", "/ro/artisti",
+    "/categorii", "/ru/categorii", "/en/categorii", "/ro/categorii",
   ]);
   assert.ok(paths.every((path) => !path.includes("[") && !path.includes("(public)")));
 });

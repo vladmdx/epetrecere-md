@@ -143,7 +143,7 @@ const capacityOptions = [
   { label: "100+", min: "100" },
   { label: "200+", min: "200" },
   { label: "300+", min: "300" },
-  { label: "500+", min: "500" },
+  { label: "≥ 500", min: "500" },
 ];
 
 export function CapacityFilter({ currentMin, onChange }: CapacityFilterProps) {

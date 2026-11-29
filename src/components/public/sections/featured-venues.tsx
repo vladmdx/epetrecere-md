@@ -28,22 +28,9 @@ interface Props {
   venues: VenueRow[];
 }
 
-// Dev-only sample so the section is visible locally without a DB. Production
-// always renders the real featured venues (and nothing if there are none).
-const SAMPLE_VENUES: VenueRow[] = [
-  { id: 1, slug: "sala-la-placinte", nameRo: "Sala de Ceremonii La Plăcinte", nameRu: null, nameEn: null, address: null, city: "Chișinău", capacityMin: null, capacityMax: 350, pricePerPerson: 12000, ratingAvg: 4.9, ratingCount: 128, isFeatured: true },
-  { id: 2, slug: "castel-mimi-events", nameRo: "Castel Mimi Events", nameRu: null, nameEn: null, address: null, city: "Bulboaca", capacityMin: null, capacityMax: 250, pricePerPerson: 10500, ratingAvg: 4.8, ratingCount: 96, isFeatured: false },
-  { id: 3, slug: "nobil-luxury-events", nameRo: "Nobil Luxury Events", nameRu: null, nameEn: null, address: null, city: "Chișinău", capacityMin: null, capacityMax: 350, pricePerPerson: 11500, ratingAvg: 4.9, ratingCount: 87, isFeatured: true },
-];
-
 export function FeaturedVenuesSection({ venues }: Props) {
   const { t, locale } = useLocale();
-  const list = venues.length
-    ? venues
-    : process.env.NODE_ENV === "development"
-      ? SAMPLE_VENUES
-      : [];
-  if (!list.length) return null;
+  if (!venues.length) return null;
 
   return (
     <section className="bg-[#FAF8F2] py-20 text-[#2C2C3A]">
@@ -68,9 +55,8 @@ export function FeaturedVenuesSection({ venues }: Props) {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.slice(0, 3).map((v, i) => {
-            const name = v.nameRo;
-            const badge = v.isFeatured ? t("home.venues.premium") : t("home.venues.recommended");
+          {venues.slice(0, 3).map((v, i) => {
+            const name = (locale === "ru" ? v.nameRu : locale === "en" ? v.nameEn : null) || v.nameRo;
             return (
               <ScrollReveal key={v.id} delay={i * 0.1}>
                 <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4DECF] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)]">
@@ -82,9 +68,6 @@ export function FeaturedVenuesSection({ venues }: Props) {
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#0D0D0D] shadow">
-                      {badge}
-                    </span>
                   </div>
 
                   <div className="flex flex-1 flex-col p-5">

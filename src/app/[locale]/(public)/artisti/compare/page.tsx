@@ -28,17 +28,17 @@ export async function generateMetadata({
     ro: {
       title: "Compară artiști",
       description:
-        "Compară până la 3 artiști side-by-side — preț, rating, locație, facilități — pentru a alege cel mai bun pentru evenimentul tău.",
+        "Compară până la 3 artiști side-by-side — preț, rating, locație, facilități — pentru a alege artistul potrivit pentru evenimentul tău.",
     },
     ru: {
       title: "Сравнение артистов",
       description:
-        "Сравните до трёх артистов рядом — цена, рейтинг, город, что входит в услугу — и выберите лучшего для вашего события.",
+        "Сравните до трёх артистов рядом — цена, рейтинг, город, что входит в услугу — и выберите артиста для вашего события.",
     },
     en: {
       title: "Compare Artists",
       description:
-        "Compare up to three artists side by side — price, rating, location, what is included — and pick the best one for your event.",
+        "Compare up to three artists side by side — price, rating, location, what is included — and choose one for your event.",
     },
   }[locale];
   return generateMetaAsync({
