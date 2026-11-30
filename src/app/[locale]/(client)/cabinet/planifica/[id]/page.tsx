@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocalizedRouter } from "@/components/shared/locale-link";
 import { useUser } from "@clerk/nextjs";
+import { isValidBookingPhone } from "@epetrecere/shared";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,6 +104,14 @@ import {
 } from "@/lib/booking/booking-create-client";
 import { resolveSelectedHall } from "@/lib/venues/hall-selection";
 const DATE_LOCALES = { ro: "ro-MD", ru: "ru-RU", en: "en-GB" } as const;
+
+async function plannerContactPhone(clerkPhone?: string | null): Promise<string | null> {
+  if (clerkPhone && isValidBookingPhone(clerkPhone)) return clerkPhone;
+  const response = await fetch("/api/me/phone", { cache: "no-store" });
+  if (!response.ok) throw new Error("Could not load the account contact phone");
+  const { phone } = await response.json();
+  return typeof phone === "string" && isValidBookingPhone(phone) ? phone : null;
+}
 
 function eventRateLabel(tier: PricingTier | undefined, locale: keyof typeof DATE_LOCALES, fallback: string): string {
   const name = tier?.nameRo;
@@ -371,10 +380,16 @@ export default function PlanDetailPage({
     }
     void (async () => {
       try {
+        const phone = await plannerContactPhone(user.primaryPhoneNumber?.phoneNumber);
+        if (!phone) {
+          clearAutoBookIntent();
+          toast.error(t("cabinet.plan.phoneNeeded"));
+          return;
+        }
         const payload = {
           artistId,
           clientName: user.fullName || "Client",
-          clientPhone: "000000",
+          clientPhone: phone,
           clientEmail: user.primaryEmailAddress?.emailAddress,
           eventDate: plan.eventDate,
           eventType: plan.eventType ?? undefined,
@@ -3043,10 +3058,15 @@ function PlanArtistCard({
     }
     setSubmitting(true);
     try {
+      const phone = await plannerContactPhone(clientPhone);
+      if (!phone) {
+        toast.error(t("cabinet.plan.phoneNeeded"));
+        return;
+      }
       const payload = {
         artistId: artist.id,
         clientName: clientName || "Client",
-        clientPhone: clientPhone || "000000",
+        clientPhone: phone,
         clientEmail: clientEmail,
         eventDate: plan.eventDate,
         eventType: plan.eventType ?? undefined,
@@ -5229,11 +5249,16 @@ function VenueDiscoveryCard({
     }
     setSubmitting(true);
     try {
+      const phone = await plannerContactPhone(user.primaryPhoneNumber?.phoneNumber);
+      if (!phone) {
+        toast.error(t("cabinet.plan.phoneNeeded"));
+        return;
+      }
       const payload = {
         venueId: v.id,
         eventPlanId: plan.id,
         clientName: user.fullName?.trim() || "Client",
-        clientPhone: user.phoneNumbers?.[0]?.phoneNumber?.trim() || "000000",
+        clientPhone: phone,
         clientEmail: user.primaryEmailAddress?.emailAddress,
         eventDate: plan.eventDate,
         ...venueRequestInterval(plan),

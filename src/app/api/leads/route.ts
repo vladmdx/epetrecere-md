@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod/v4";
+import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/db";
-import { leads, offerRequests, leadMatches, artists } from "@/lib/db/schema";
+import { leads, offerRequests, leadMatches, artists, users } from "@/lib/db/schema";
 import { desc, eq } from "drizzle-orm";
 import { dispatchNotification } from "@/lib/notifications/dispatch";
 import { rateLimit } from "@/lib/rate-limit";
@@ -65,13 +66,12 @@ const createLeadSchema = z
         !!v.location &&
         typeof v.guestCount === "number" &&
         v.guestCount > 0 &&
-        typeof v.budget === "number" &&
-        v.budget > 0 &&
+        (v.budget === undefined || v.budget >= 0) &&
         !!v.wizardData?.services &&
         v.wizardData.services.length > 0),
     {
       message:
-        "Wizard submissions require eventType, eventDate, location, guestCount, budget și services.",
+        "Wizard submissions require eventType, eventDate, location, guestCount and services.",
     },
   );
 
@@ -85,7 +85,18 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json();
 
-  const parsed = createLeadSchema.safeParse(body);
+  // Email/OTP accounts can keep their contact phone in the application profile.
+  // Resolve only the signed-in sender's own number for a wizard submission.
+  let contactPhone = body?.phone;
+  if (body?.source === "wizard" && !contactPhone) {
+    const { userId } = await auth();
+    if (userId) {
+      const [sender] = await db.select({ phone: users.phone }).from(users)
+        .where(eq(users.clerkId, userId)).limit(1);
+      contactPhone = sender?.phone;
+    }
+  }
+  const parsed = createLeadSchema.safeParse({ ...body, phone: contactPhone });
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Validation failed", details: parsed.error.issues },

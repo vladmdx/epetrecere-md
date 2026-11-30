@@ -31,7 +31,7 @@ const wizardSchema = z.object({
   durationHours: z.number().int().min(1).max(24).optional(),
   guestCount: z.number().int().nonnegative().optional(),
   venueNeeded: z.enum(["", "yes", "no"]).optional(),
-  venueRadiusKm: z.number().int().min(0).max(9999).optional(),
+  venueRadiusKm: z.number().int().min(0).max(9999).nullish(),
   services: z.array(z.string()).optional(),
   budget: z.number().int().nonnegative().optional(),
   /** Free-text venue note when the user said "Nu, am deja sală".

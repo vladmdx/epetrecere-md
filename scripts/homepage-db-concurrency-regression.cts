@@ -43,21 +43,23 @@ async function testSupplyCounts() {
   const queries = [];
   execute = async (query) => {
     queries.push(dialect.sqlToQuery(query));
-    return {
-      rows: [{
-        activeArtists: "7",
-        activeVenues: 4,
-        serviceCategories: "29",
-        completedRequests: 11,
-        bySlug: { formatii: "3", dj: 2 },
-      }],
-    };
+    return [{
+      activeArtists: "7",
+      activeVenues: 4,
+      serviceCategories: "29",
+      completedRequests: 11,
+      confirmedEvents: 6,
+      bookingClients: 3,
+      bySlug: { formatii: "3", dj: 2 },
+    }];
   };
 
   const counts = await getSupplyCounts();
   assert.equal(queries.length, 1, "all homepage counters share one DB statement");
   assert.equal(queries[0].params.length, 0);
-  assert.match(queries[0].sql, /WITH category_counts AS/i);
+  assert.match(queries[0].sql, /category_counts AS/i);
+  assert.match(queries[0].sql, /count\(DISTINCT plan_id\)/i);
+  assert.match(queries[0].sql, /count\(DISTINCT client_id\)/i);
   for (const table of ["artists", "venues", "categories", "booking_requests", "users"]) {
     assert.match(queries[0].sql, new RegExp(`"${table}"`));
   }
@@ -68,6 +70,8 @@ async function testSupplyCounts() {
     activeVenues: 4,
     serviceCategories: 29,
     completedRequests: 11,
+    confirmedEvents: 6,
+    bookingClients: 3,
   });
 
   execute = async () => {
@@ -80,6 +84,8 @@ async function testSupplyCounts() {
     activeVenues: 0,
     serviceCategories: 0,
     completedRequests: 0,
+    confirmedEvents: 0,
+    bookingClients: 0,
   });
   console.log("PASS supply counts use one statement and preserve the zero-data fallback");
 }
@@ -167,7 +173,7 @@ function testStaticPoolGuard() {
   const dbSource = readFileSync(path.join(root, "src/lib/db/index.ts"), "utf8");
   const pageSource = readFileSync(path.join(root, "src/app/[locale]/(public)/page.tsx"), "utf8");
   const countsSource = readFileSync(path.join(root, "src/lib/db/queries/supply-counts.ts"), "utf8");
-  assert.match(dbSource, /max:\s*isBuild\s*\?\s*4\s*:\s*2/);
+  assert.match(dbSource, /max:\s*isBuild\s*\?\s*4\s*:\s*process\.env\.E2E_RUNTIME\s*===\s*"1"\s*\?\s*requestedE2EPoolMax\s*:\s*2/);
   assert.doesNotMatch(
     dbSource,
     /max_pipeline\s*:/,

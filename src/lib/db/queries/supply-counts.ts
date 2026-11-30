@@ -24,6 +24,8 @@ export interface SupplyCounts {
   activeVenues: number;
   serviceCategories: number;
   completedRequests: number;
+  confirmedEvents: number;
+  bookingClients: number;
 }
 
 /** Homepage tile key → category slug (venues counts the venues table). */
@@ -44,6 +46,8 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
     activeVenues: 0,
     serviceCategories: 0,
     completedRequests: 0,
+    confirmedEvents: 0,
+    bookingClients: 0,
   };
 
   try {
@@ -63,10 +67,21 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
       activeVenues: number | string;
       serviceCategories: number | string;
       completedRequests: number | string;
+      confirmedEvents: number | string;
+      bookingClients: number | string;
       bySlug: Record<string, number | string> | null;
     };
     const response = await db.execute<SupplyCountRow>(sql`
-      WITH category_counts AS (
+      WITH confirmed AS (
+        SELECT ${bookingRequests.eventPlanId} AS plan_id, ${bookingRequests.clientUserId} AS client_id
+        FROM ${bookingRequests}
+        LEFT JOIN ${users} ON ${users.id} = ${bookingRequests.clientUserId}
+        WHERE ${bookingRequests.status} IN ('completed', 'confirmed_by_client')
+          AND (EXISTS (SELECT 1 FROM ${artists} WHERE ${artists.id} = ${bookingRequests.artistId} AND ${artists.isActive})
+            OR EXISTS (SELECT 1 FROM ${venues} WHERE ${venues.id} = ${bookingRequests.venueId} AND ${publishedVenuePredicateSql()}))
+          AND (${users.email} IS NULL OR ${users.email} !~*
+            '(^((test|qa|demo|e2e)([+._-]|[0-9]*@))|^tester[0-9]+@epetrecere[.]md$|@invalid[.]epetrecere[.]md$|[.]invalid$)')
+      ), category_counts AS (
         SELECT
           ${categories.slug} AS slug,
           count(${artists.id})::int AS n
@@ -74,6 +89,7 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
         LEFT JOIN ${artists}
           ON ${artists.isActive} = true
          AND ${categories.id} = ANY(${artists.categoryIds})
+        WHERE ${categories.isActive}
         GROUP BY ${categories.slug}
       )
       SELECT
@@ -81,16 +97,10 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
           WHERE ${artists.isActive} = true) AS "activeArtists",
         (SELECT count(*)::int FROM ${venues}
           WHERE ${publishedVenuePredicateSql()}) AS "activeVenues",
-        (SELECT count(*)::int FROM ${categories}) AS "serviceCategories",
-        (SELECT count(*)::int
-          FROM ${bookingRequests}
-          LEFT JOIN ${users}
-            ON ${users.id} = ${bookingRequests.clientUserId}
-          WHERE ${bookingRequests.status} IN ('completed', 'confirmed_by_client')
-            AND (EXISTS (SELECT 1 FROM ${artists} WHERE ${artists.id} = ${bookingRequests.artistId} AND ${artists.isActive})
-              OR EXISTS (SELECT 1 FROM ${venues} WHERE ${venues.id} = ${bookingRequests.venueId} AND ${publishedVenuePredicateSql()}))
-            AND (${users.email} IS NULL
-              OR ${users.email} !~* '(test|qa|demo|e2e)')) AS "completedRequests",
+        (SELECT count(*)::int FROM category_counts) AS "serviceCategories",
+        (SELECT count(*)::int FROM confirmed) AS "completedRequests",
+        (SELECT count(DISTINCT plan_id)::int FROM confirmed) AS "confirmedEvents",
+        (SELECT count(DISTINCT client_id)::int FROM confirmed) AS "bookingClients",
         coalesce(
           (SELECT jsonb_object_agg(slug, n) FROM category_counts),
           '{}'::jsonb
@@ -123,6 +133,8 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
       activeVenues: toCount(row.activeVenues),
       serviceCategories: toCount(row.serviceCategories),
       completedRequests: toCount(row.completedRequests),
+      confirmedEvents: toCount(row.confirmedEvents),
+      bookingClients: toCount(row.bookingClients),
     };
   } catch {
     // DB unreachable — render without counters rather than with invented ones.
