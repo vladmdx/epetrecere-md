@@ -3032,6 +3032,8 @@
     }
   },
   "venuesPage": {
+    "presentationBooking": "Online booking is being set up.",
+    "presentationPhoto": "{name}, photo {n}",
     "breadcrumb": "Venues",
     "itemListName": "Event Venues"
   },

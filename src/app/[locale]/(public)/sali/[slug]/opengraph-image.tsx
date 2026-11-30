@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
+import { getVenuePresentations } from "@/lib/venues/presentation";
 import { getPublicVenueOgBySlug } from "@/lib/db/queries/venues";
 
 export const alt = "Sala de evenimente — ePetrecere.md";
@@ -15,7 +16,7 @@ export default async function OGImage({
 }) {
   const { slug } = await params;
 
-  const venue = await getPublicVenueOgBySlug(slug);
+  const venue = await getPublicVenueOgBySlug(slug) ?? (await getVenuePresentations(slug))[0];
   if (!venue) notFound();
 
   const name = venue.nameRo;

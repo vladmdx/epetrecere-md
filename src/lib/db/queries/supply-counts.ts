@@ -11,6 +11,7 @@
 import { sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { artists, venues, categories, bookingRequests, users } from "@/lib/db/schema";
+import { directoryVenuePredicateSql } from "@/lib/venues/presentation";
 import { publishedVenuePredicateSql } from "@/lib/venues/public-publication";
 
 export interface SupplyCounts {
@@ -96,7 +97,7 @@ export async function getSupplyCounts(): Promise<SupplyCounts> {
         (SELECT count(*)::int FROM ${artists}
           WHERE ${artists.isActive} = true) AS "activeArtists",
         (SELECT count(*)::int FROM ${venues}
-          WHERE ${publishedVenuePredicateSql()}) AS "activeVenues",
+          WHERE ${directoryVenuePredicateSql()}) AS "activeVenues",
         (SELECT count(*)::int FROM category_counts) AS "serviceCategories",
         (SELECT count(*)::int FROM confirmed) AS "completedRequests",
         (SELECT count(DISTINCT plan_id)::int FROM confirmed) AS "confirmedEvents",

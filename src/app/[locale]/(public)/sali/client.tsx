@@ -14,6 +14,8 @@ import {
   Map as MapIcon,
   Loader2,
 } from "lucide-react";
+import { VenuePresentationCard } from "@/components/public/venue-presentation";
+import type { VenuePresentation } from "@/lib/venues/presentation";
 import { VenueCard } from "@/components/public/venue-card";
 import { SortBar } from "@/components/public/sort-bar";
 import { CatalogEmptyState } from "@/components/public/catalog-empty-state";
@@ -59,6 +61,7 @@ interface Venue {
 interface Props {
   catalogEmpty: boolean;
   venues: Venue[];
+  presentations: VenuePresentation[];
   total: number;
   page: number;
   totalPages: number;
@@ -84,6 +87,7 @@ const knownCities = ["Chișinău", "Bălți", "Orhei", "Cahul", "Ungheni", "Soro
 
 export function VenuesListClient({
   venues,
+  presentations,
   total,
   catalogEmpty,
   page,
@@ -357,7 +361,7 @@ export function VenuesListClient({
               </div>
             )}
 
-            {venues.length > 0 ? (
+            {venues.length || presentations.length ? (
               viewMode.kind === "grid" ? (
                 <div className={gridClassName(viewMode.cols)}>
                   {venues.map((venue, index) => (
@@ -375,12 +379,14 @@ export function VenuesListClient({
                       }
                     />
                   ))}
+                  {presentations.map((venue) => <VenuePresentationCard key={venue.id} venue={venue} locale={locale} />)}
                 </div>
               ) : (
                 <div className="space-y-2">
                   {venues.map((venue, index) => (
                     <VenueListCard key={venue.id} venue={venue} detailHref={venueCatalogDetailHref(venue.slug, searchParams)} imageIndex={index} detailed={viewMode.density === "detailed"} />
                   ))}
+                  {presentations.map((venue) => <VenuePresentationCard key={venue.id} venue={venue} locale={locale} />)}
                 </div>
               )
             ) : (

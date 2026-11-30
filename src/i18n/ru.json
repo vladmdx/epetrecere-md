@@ -3032,6 +3032,8 @@
     }
   },
   "venuesPage": {
+    "presentationBooking": "Онлайн-бронирование готовится к запуску.",
+    "presentationPhoto": "{name}, фотография {n}",
     "breadcrumb": "Залы",
     "itemListName": "Залы для событий"
   },

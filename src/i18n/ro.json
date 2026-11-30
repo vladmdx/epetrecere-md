@@ -3032,6 +3032,8 @@
     }
   },
   "venuesPage": {
+    "presentationBooking": "Rezervările online sunt în curs de activare.",
+    "presentationPhoto": "{name}, fotografie {n}",
     "breadcrumb": "Săli",
     "itemListName": "Săli pentru Evenimente"
   },

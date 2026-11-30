@@ -3,6 +3,8 @@
 import Link from "@/components/shared/locale-link";
 import { Star, MapPin, Users, ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/shared/scroll-reveal";
+import { VenuePresentationCard } from "@/components/public/venue-presentation";
+import type { VenuePresentation } from "@/lib/venues/presentation";
 import { useLocale } from "@/hooks/use-locale";
 import { formatPrice } from "@/lib/format/price";
 import Image from "next/image";
@@ -26,11 +28,12 @@ interface VenueRow {
 
 interface Props {
   venues: VenueRow[];
+  presentations: VenuePresentation[];
 }
 
-export function FeaturedVenuesSection({ venues }: Props) {
+export function FeaturedVenuesSection({ venues, presentations }: Props) {
   const { t, locale } = useLocale();
-  if (!venues.length) return null;
+  if (!venues.length && !presentations.length) return null;
 
   return (
     <section className="bg-[#FAF8F2] py-20 text-[#2C2C3A]">
@@ -110,6 +113,7 @@ export function FeaturedVenuesSection({ venues }: Props) {
               </ScrollReveal>
             );
           })}
+          {presentations.map((venue) => <VenuePresentationCard key={venue.id} venue={venue} locale={locale} />)}
         </div>
       </div>
     </section>

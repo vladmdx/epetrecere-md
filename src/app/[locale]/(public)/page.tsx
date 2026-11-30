@@ -11,6 +11,7 @@ import { FloatingCTA } from "@/components/shared/floating-cta";
 import { websiteJsonLd, organizationJsonLd, safeJsonLd } from "@/lib/seo/jsonld";
 import { getFeaturedArtists } from "@/lib/db/queries/artists";
 import { getFeaturedVenues } from "@/lib/db/queries/venues";
+import { getVenuePresentations, type VenuePresentation } from "@/lib/venues/presentation";
 import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import { metaForPath } from "@/lib/seo/page-meta";
 import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/routing";
@@ -65,6 +66,7 @@ const defaultSectionOrder = [
 export default async function HomePage() {
   let featuredArtists: Awaited<ReturnType<typeof getFeaturedArtists>> = [];
   let featuredVenues: Awaited<ReturnType<typeof getFeaturedVenues>> = [];
+  let presentations: VenuePresentation[] = [];
   let supply: Awaited<ReturnType<typeof getSupplyCounts>> | null = null;
   // The redesigned homepage renders a FIXED section order. The legacy
   // DB-driven `homepageSections` config predates the new section types
@@ -87,6 +89,7 @@ export default async function HomePage() {
   try {
     const venues = await getFeaturedVenues(3);
     featuredVenues = publicCatalogData(venues);
+    if (venues.length < 3) presentations = (await getVenuePresentations()).slice(0, 3 - venues.length);
   } catch {
     // Optional public data — keep the featured-venues section empty.
   }
@@ -107,7 +110,7 @@ export default async function HomePage() {
       case "categories":
         return <CategoriesSection key={type} counts={supply?.categories} />;
       case "featured_venues":
-        return <FeaturedVenuesSection key={type} venues={featuredVenues} />;
+        return <FeaturedVenuesSection key={type} venues={featuredVenues} presentations={presentations} />;
       case "featured_artists":
         return <FeaturedArtistsSection key={type} artists={featuredArtists} />;
       case "process":

@@ -1,3 +1,4 @@
+import { getVenuePresentations } from "@/lib/venues/presentation";
 import { getSupplyCounts } from "@/lib/db/queries/supply-counts";
 import { auth } from "@clerk/nextjs/server";
 import { getVenues } from "@/lib/db/queries/venues";
@@ -70,6 +71,17 @@ export default async function VenuesPage({ params, searchParams }: Props) {
     ? { items: [], total: 0, page: parsed.page, totalPages: 0 }
     : await getVenues(filters);
 
+  const presentations = parsed.invalidFields.length || parsed.date || parsed.startTime || parsed.endTime || parsed.priceMax != null
+    ? []
+    : (await getVenuePresentations()).filter((venue) => {
+        const city = typeof sp.city === "string" ? sp.city.trim().toLocaleLowerCase() : "";
+        const guests = parsed.guestCount;
+        return (!city || venue.city?.toLocaleLowerCase() === city) &&
+          (guests == null || ((venue.capacityMin == null || guests >= venue.capacityMin) &&
+            (venue.capacityMax == null || guests <= venue.capacityMax)));
+      });
+  const lastPage = Math.max(1, result.totalPages);
+  const visiblePresentations = parsed.page === lastPage ? presentations : [];
   const catalogEmpty = result.total === 0 && (await getSupplyCounts()).activeVenues === 0;
 
   // M0a #8 — gate price per person behind login at the server layer.
@@ -82,6 +94,10 @@ export default async function VenuesPage({ params, searchParams }: Props) {
     name: locale === "ru" ? v.nameRu || v.nameRo : locale === "en" ? v.nameEn || v.nameRo : v.nameRo,
     url: `https://epetrecere.md/sali/${v.slug}`,
   }));
+
+  for (const venue of visiblePresentations) {
+    jsonLdItems.push({ name: venue.nameRo, url: `https://epetrecere.md/sali/${venue.slug}` });
+  }
 
   return (
     <>
@@ -103,7 +119,8 @@ export default async function VenuesPage({ params, searchParams }: Props) {
       <VenuesListClient
         venues={items}
         catalogEmpty={catalogEmpty}
-        total={result.total}
+        total={result.total + presentations.length}
+        presentations={visiblePresentations}
         page={result.page}
         totalPages={result.totalPages}
         currentSort={filters.sort}

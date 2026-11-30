@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { artists, venues } from "@/lib/db/schema";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { rateLimit } from "@/lib/rate-limit";
+import { getVenuePresentations } from "@/lib/venues/presentation";
 import { publishedVenuePredicateSql } from "@/lib/venues/public-publication";
 import { isMultiHallEnabled } from "@/lib/feature-flags";
 
@@ -23,6 +24,14 @@ export async function GET(req: NextRequest) {
   }
 
   const { userId } = await auth();
+  const term = query.trim().toLocaleLowerCase();
+  const presentationHits = term.length >= 2
+    ? (await getVenuePresentations()).filter((venue) => venue.nameRo.toLocaleLowerCase().includes(term))
+      .map((venue) => ({
+        id: venue.id, slug: venue.slug, name_ro: venue.nameRo, name_ru: venue.nameRo,
+        city: venue.city, price_per_person: null, rating_avg: null, type: "venue",
+      }))
+    : [];
   const multiHallEnabled = isMultiHallEnabled();
   const withoutStaleVenuePrices = <T extends { price_per_person?: unknown }>(rows: T[]) => (
     multiHallEnabled ? rows.map((row) => ({ ...row, price_per_person: null })) : rows
@@ -39,7 +48,7 @@ export async function GET(req: NextRequest) {
       ]);
       return respond({
         artists: results.artists.filter(a => activeArtists.some(x => x.id === a.id)),
-        venues: withoutStaleVenuePrices(results.venues.filter(v => activeVenues.some(x => x.id === v.id))),
+        venues: [...withoutStaleVenuePrices(results.venues.filter(v => activeVenues.some(x => x.id === v.id))), ...presentationHits].slice(0, 5),
       });
     }
   } catch {
@@ -89,6 +98,6 @@ export async function GET(req: NextRequest) {
 
   return respond({
     artists: artistResults,
-    venues: withoutStaleVenuePrices(venueResults),
+    venues: [...withoutStaleVenuePrices(venueResults), ...presentationHits].slice(0, 5),
   });
 }

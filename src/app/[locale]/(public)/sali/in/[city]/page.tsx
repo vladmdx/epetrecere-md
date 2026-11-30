@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "@/components/shared/locale-link";
 import type { Metadata } from "next";
 import { auth } from "@clerk/nextjs/server";
+import { getVenuePresentations } from "@/lib/venues/presentation";
+import { VenuePresentationCard } from "@/components/public/venue-presentation";
 import { getVenues } from "@/lib/db/queries/venues";
 import { generateMeta } from "@/lib/seo/generate-meta";
 import { breadcrumbJsonLd, safeJsonLd } from "@/lib/seo/jsonld";
@@ -39,7 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = getCityBySlug(citySlug);
   if (!city) return {};
 
-  const { total } = await getVenues({ cityKeywords: city.keywords, limit: 1 });
+  const { total: active } = await getVenues({ cityKeywords: city.keywords, limit: 1 });
+  const total = active + (await getVenuePresentations()).filter((venue) =>
+    city.keywords.includes(venue.city?.toLocaleLowerCase() ?? "")).length;
 
   // The city comes from the whitelist in the visitor's language (Russian
   // declines it after "в"); everything around it is translated copy.
@@ -103,13 +107,18 @@ export default async function VenuesByCityPage({ params, searchParams }: Props) 
   const revealPrices = Boolean(userId);
   const parsed = parseCatalogFilters({ sort: sp.sort, page: sp.page, limit: 24 });
 
-  const { items, total, totalPages } = await getVenues({
+  const { items, total: active, totalPages } = await getVenues({
     cityKeywords: city.keywords,
     sort: catalogSortForPrices(parsed.sort, revealPrices),
     page: parsed.page,
     limit: parsed.limit,
     revealPrices,
   });
+
+  const presentations = (await getVenuePresentations()).filter((venue) =>
+    city.keywords.includes(venue.city?.toLocaleLowerCase() ?? ""));
+  const total = active + presentations.length;
+  const visiblePresentations = parsed.page === Math.max(totalPages, 1) ? presentations : [];
 
   // M0a #8 — redact pricePerPerson for anonymous visitors.
   const safeVenues = publicCatalogData(items, revealPrices);
@@ -125,7 +134,7 @@ export default async function VenuesByCityPage({ params, searchParams }: Props) 
     "@type": "ItemList",
     name: t("venues.city.itemListName", locale, { city: cityIn }),
     numberOfItems: total,
-    itemListElement: safeVenues.slice(0, 10).map((v, i) => ({
+    itemListElement: [...safeVenues, ...visiblePresentations].slice(0, 10).map((v, i) => ({
       "@type": "ListItem",
       position: i + 1,
       url: `${BASE_URL}/sali/${v.slug}`,
@@ -164,7 +173,7 @@ export default async function VenuesByCityPage({ params, searchParams }: Props) 
           </p>
         </header>
 
-        {safeVenues.length === 0 ? (
+        {safeVenues.length === 0 && visiblePresentations.length === 0 ? (
           <div className="rounded-xl border border-dashed border-border/40 bg-card py-16 text-center">
             <p className="text-muted-foreground">
               {t("venues.city.empty", locale, { city: cityIn })}
@@ -178,6 +187,7 @@ export default async function VenuesByCityPage({ params, searchParams }: Props) 
             {safeVenues.map((v) => (
               <VenueCard key={v.id} venue={v} />
             ))}
+            {visiblePresentations.map((venue) => <VenuePresentationCard key={venue.id} venue={venue} locale={locale} />)}
           </div>
         )}
 

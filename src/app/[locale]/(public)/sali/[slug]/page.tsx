@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { redirects } from "@/lib/db/schema";
+import { getVenuePresentations } from "@/lib/venues/presentation";
+import { VenuePresentationDetail } from "@/components/public/venue-presentation";
 import { getVenueBySlug, getVenues } from "@/lib/db/queries/venues";
 
 /** When a venue slug is not found, check the redirects table — the
@@ -53,7 +55,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (redirectTarget) return { alternates: { canonical: redirectTarget } };
 
   const venue = publicCatalogData(await getVenueBySlug(slug), false);
-  if (!venue?.isActive) return { robots: { index: false, follow: false } };
+  if (!venue?.isActive) {
+    const [presentation] = await getVenuePresentations(slug);
+    if (!presentation) return { robots: { index: false, follow: false } };
+    return generateMeta({
+      title: presentation.nameRo, description: getLocalized(presentation, "description", locale),
+      locale, path: `/sali/${slug}`, image: presentation.images[0],
+    });
+  }
 
   // Prefer explicit OG URL; fall back to the cover image from the gallery.
   const coverImage = venue.images?.find((i) => i.isCover) ?? venue.images?.[0];
@@ -127,7 +136,11 @@ export default async function VenuePage({ params, searchParams }: Props) {
     endTime: parsedFilters.endTime,
     revealPrices: false,
   });
-  if (!venue?.isActive) notFound();
+  if (!venue?.isActive) {
+    const [presentation] = await getVenuePresentations(slug);
+    if (!presentation) notFound();
+    return <VenuePresentationDetail venue={presentation} locale={locale} />;
+  }
 
   // Always the anonymous shape. Signed-in extras arrive from
   // /api/public/gated-details in the browser.
